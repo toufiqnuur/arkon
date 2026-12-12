@@ -9,8 +9,8 @@ Prasyarat: Bun dan Docker Compose.
 ```bash
 bun install
 docker compose up -d
-bun db:migrate
-bun db:seed
+bun run db:migrate
+bun run db:seed
 bun dev
 ```
 
@@ -22,6 +22,8 @@ Buat `.env.local` (lihat `.env.example`):
 DATABASE_URL=postgres://postgres:postgres@db.localtest.me:5432/main
 BETTER_AUTH_SECRET=minimal-32-karakter-random
 BETTER_AUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=google-client-id
+GOOGLE_CLIENT_SECRET=google-client-secret
 AWS_ENDPOINT_URL_S3=http://localhost:9000
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=localadmin
@@ -33,7 +35,7 @@ Untuk production: connection string Neon serverless, credential object storage N
 
 ## Perintah
 
-Semua perintah ada di `package.json` (`bun run <script>`).
+Semua perintah ada di `package.json` (`bun run <script>`). Jangan memakai `bunx` untuk script repo, karena `bunx` mencoba memasang paket dari npm.
 
 | Script                                   | Fungsi                                                                           |
 | ---------------------------------------- | -------------------------------------------------------------------------------- |
@@ -57,7 +59,7 @@ Semua perintah ada di `package.json` (`bun run <script>`).
 | `/`               | beranda (PPR, cache komponen)                                          |
 | `/explore`        | direktori + filter kategori/provinsi (PPR, paginasi server 12/halaman) |
 | `/seniman/[slug]` | profil publik + ulasan (PPR)                                           |
-| `/auth/login`     | login (tombol dummy khusus development)                                |
+| `/auth/login`     | login Google + akun demo khusus development                            |
 | `/dashboard/*`    | area seniman: overview, panggung, layanan, ulasan, profiles (CSR)      |
 | `/dashboard/chat` | kotak masuk seniman (CSR, realtime lokal)                              |
 | `/pesan`          | kotak masuk pengguna + mulai chat dari profil seniman (CSR)            |
@@ -89,7 +91,17 @@ Seed idempotent membuat 14 profil seniman, 42 layanan, 28 ulasan, 4 kategori, 15
 | Artist | `seniman@arkon.local` … `seniman14@arkon.local`    | `SenimanDemo123!`   |
 | User   | `pelanggan@arkon.local` … `pelanggan5@arkon.local` | `PelangganDemo123!` |
 
-Login email/password dan tombol dummy hanya aktif di development (`/auth/login`: tombol Google dummy → artist, tombol pengguna biasa → pelanggan).
+Login Google aktif di semua environment. Login email/password dan tombol akun demo hanya aktif di development (`/auth/login`: tombol pengguna biasa → pelanggan).
+
+## Login Google
+
+Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`, lalu daftarkan redirect URI OAuth berikut di Google Cloud Console:
+
+```text
+{BETTER_AUTH_URL}/api/auth/callback/google
+```
+
+Contoh lokal: `http://localhost:3000/api/auth/callback/google`. Nilai `BETTER_AUTH_URL` harus sama dengan origin aplikasi yang sedang digunakan. Akun Google baru dibuat sebagai role `artist`, sesuai alur login seniman yang sebelumnya memakai tombol dummy.
 
 ## Keputusan yang tidak bisa dilint
 

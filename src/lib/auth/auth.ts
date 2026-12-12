@@ -25,6 +25,28 @@ export const auth = betterAuth({
       generateId: "uuid",
     },
   },
+  databaseHooks: {
+    user: {
+      create: {
+        async before(user, context) {
+          const providerId =
+            context?.params?.id ??
+            (typeof context?.body?.provider === "string" ? context.body.provider : undefined);
+
+          if (providerId !== "google") {
+            return;
+          }
+
+          return {
+            data: {
+              ...user,
+              role: "artist",
+            },
+          };
+        },
+      },
+    },
+  },
   user: {
     additionalFields: {
       role: {

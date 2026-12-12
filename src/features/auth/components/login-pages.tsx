@@ -15,7 +15,7 @@ export function LoginPanel({ dummyEnabled }: LoginPanelProps) {
         </p>
 
         <div className="mt-6">
-          <SocialLoginButton dummyEnabled={dummyEnabled} />
+          <SocialLoginButton />
         </div>
 
         {dummyEnabled ? (

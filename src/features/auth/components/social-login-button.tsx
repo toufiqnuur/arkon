@@ -4,16 +4,12 @@ import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
 
-interface SocialLoginButtonProps {
-  dummyEnabled: boolean;
-}
-
-export function SocialLoginButton({ dummyEnabled }: SocialLoginButtonProps) {
+export function SocialLoginButton() {
   const [isPending, setIsPending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleLogin() {
-    if (!dummyEnabled || isPending) {
+    if (isPending) {
       return;
     }
 
@@ -21,21 +17,17 @@ export function SocialLoginButton({ dummyEnabled }: SocialLoginButtonProps) {
     setErrorMessage(null);
 
     try {
-      const result = await authClient.signIn.email({
-        email: "seniman@arkon.local",
-        password: "SenimanDemo123!",
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
       });
 
       if (result.error) {
-        setErrorMessage("Login demo gagal. Jalankan `bun db:seed` lalu coba lagi.");
+        setErrorMessage("Login Google gagal. Silakan coba lagi.");
         setIsPending(false);
-        return;
       }
-
-      setIsPending(false);
-      window.location.assign("/dashboard");
     } catch {
-      setErrorMessage("Login demo gagal. Periksa koneksi lalu coba lagi.");
+      setErrorMessage("Tidak dapat terhubung ke Google. Silakan coba lagi.");
       setIsPending(false);
     }
   }
@@ -45,15 +37,11 @@ export function SocialLoginButton({ dummyEnabled }: SocialLoginButtonProps) {
       <button
         type="button"
         onClick={() => void handleLogin()}
-        disabled={!dummyEnabled || isPending}
+        disabled={isPending}
         aria-busy={isPending}
         className="w-full rounded-md border border-line-strong bg-field px-4 py-2.5 text-sm font-medium text-ink hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending
-          ? "Memproses..."
-          : dummyEnabled
-            ? "Masuk dengan Google (dummy development)"
-            : "Masuk dengan Google"}
+        {isPending ? "Memproses..." : "Masuk dengan Google"}
       </button>
 
       {errorMessage ? (
@@ -61,12 +49,6 @@ export function SocialLoginButton({ dummyEnabled }: SocialLoginButtonProps) {
           {errorMessage}
         </p>
       ) : null}
-
-      <p className="mt-3 text-center text-xs text-ink-subtle">
-        {dummyEnabled
-          ? "Tombol dummy hanya tersedia pada mode development."
-          : "Login sosial sedang disiapkan."}
-      </p>
     </div>
   );
 }
