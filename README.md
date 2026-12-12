@@ -22,6 +22,7 @@ Buat `.env.local` (lihat `.env.example`):
 DATABASE_URL=postgres://postgres:postgres@db.localtest.me:5432/main
 BETTER_AUTH_SECRET=minimal-32-karakter-random
 BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3000
 GOOGLE_CLIENT_ID=google-client-id
 GOOGLE_CLIENT_SECRET=google-client-secret
 AWS_ENDPOINT_URL_S3=http://localhost:9000
@@ -32,6 +33,18 @@ AWS_BUCKET_NAME=artist-media
 ```
 
 Untuk production: connection string Neon serverless, credential object storage Neon, dan `AWS_BUCKET_NAME` sesuai nama bucket Neon.
+
+## OAuth Proxy di Vercel
+
+`BETTER_AUTH_TRUSTED_ORIGINS` menerima daftar origin yang dipisahkan koma. Default kode hanya mengizinkan `http://localhost:3000`; origin preview dan production harus dikirim melalui environment deployment, bukan ditulis di source.
+
+Set `OAUTH_PROXY_PRODUCTION_URL` pada production dan setiap preview tepercaya untuk mengaktifkan plugin OAuth Proxy. `OAUTH_PROXY_SECRET` wajib diisi bersama nilai tersebut, minimal 32 karakter, dan harus sama di seluruh environment yang usarlo. Daftarkan callback provider hanya pada origin production:
+
+```text
+{OAUTH_PROXY_PRODUCTION_URL}/api/auth/callback/google
+```
+
+Perlakukan `OAUTH_PROXY_SECRET` sebagai credential: environment yang memegang secret tersebut dapat menyelesaikan login pada seluruh environment yang menerimanya. Jangan bagikan ke deployment yang menjalankan kode tidak tepercaya.
 
 ## Perintah
 
