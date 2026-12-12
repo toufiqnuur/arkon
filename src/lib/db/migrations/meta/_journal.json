@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796391291074,
+      "tag": "0000_messy_pepper_potts",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796459475844,
+      "tag": "0001_replace_service_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796537631405,
+      "tag": "0002_greedy_champions",
+      "breakpoints": true
+    }
+  ]
+}

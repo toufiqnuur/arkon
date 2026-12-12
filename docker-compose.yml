@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:18
+    # command: "-d 1"
+    volumes:
+      - db_data:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=main
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neon-proxy:
+    image: ghcr.io/timowilhelm/local-neon-http-proxy:main
+    environment:
+      - PG_CONNECTION_STRING=postgres://postgres:postgres@postgres:5432/main
+    ports:
+      - "4444:4444"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  rustfs:
+    image: docker.io/rustfs/rustfs:latest
+    user: "0:0"
+    restart: unless-stopped
+    command: ["/data"]
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-localadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-localpassword123}
+    volumes:
+      - rustfsdata:/data
+
+  rustfs-init:
+    image: docker.io/amazon/aws-cli:latest
+    restart: "no"
+    depends_on:
+      - rustfs
+    environment:
+      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-localadmin}
+      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-localpassword123}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        echo "Waiting for RustFS S3 API..."
+        until aws --endpoint-url http://rustfs:9000 s3api list-buckets >/dev/null 2>&1; do
+          sleep 2
+        done
+
+        set -e
+
+        if ! aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket artist-media 2>/dev/null; then
+          aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket artist-media
+        fi
+
+        aws --endpoint-url http://rustfs:9000 s3api put-bucket-cors \
+          --bucket artist-media \
+          --cors-configuration '{
+            "CORSRules": [{
+              "AllowedOrigins": ["http://localhost:3000"],
+              "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
+              "AllowedHeaders": ["*"],
+              "ExposeHeaders": ["ETag"],
+              "MaxAgeSeconds": 3600
+            }]
+          }'
+
+        aws --endpoint-url http://rustfs:9000 s3api put-bucket-policy \
+          --bucket artist-media \
+          --policy '{
+            "Version": "2012-10-17",
+            "Statement": [{
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": ["s3:GetObject"],
+              "Resource": ["arn:aws:s3:::artist-media/*"]
+            }]
+          }'
+
+        echo "Bucket 'artist-media' initialized with CORS & public read policy."
+
+volumes:
+  db_data:
+  rustfsdata:

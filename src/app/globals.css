@@ -1,9 +1,94 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-  themes: light --default;
+
+:root {
+  --background: #fafafa;
+  --foreground: #18181b;
 }
 
-.map {
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@theme static {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --palette-white: #ffffff;
+  --palette-sand-50: #fbf6ec;
+  --palette-sand-100: #f3ebdd;
+  --palette-sand-200: #e3d6c0;
+  --palette-sand-300: #cdbfa8;
+  --palette-umber-500: #6b5a4a;
+  --palette-umber-700: #4a3b2f;
+  --palette-umber-900: #2b1f17;
+  --palette-terracotta-500: #a8553a;
+  --palette-terracotta-700: #9a4423;
+  --palette-terracotta-800: #7f3719;
+  --palette-ochre-400: #d9a441;
+  --palette-ochre-600: #b7791f;
+  --palette-olive-500: #7c8a4e;
+  --palette-olive-700: #4f5b30;
+  --palette-sage-400: #8e9b7a;
+  --palette-clay-400: #c98b65;
+
+  --color-canvas: var(--palette-sand-100);
+  --color-surface: var(--palette-sand-50);
+  --color-field: var(--palette-white);
+  --color-inverse: var(--palette-umber-900);
+  --color-feature: var(--palette-olive-700);
+  --color-ink: var(--palette-umber-900);
+  --color-ink-muted: var(--palette-umber-700);
+  --color-ink-subtle: var(--palette-umber-500);
+  --color-ink-inverse: var(--palette-sand-100);
+  --color-ink-inverse-muted: var(--palette-sand-200);
+  --color-line: rgb(43 31 23 / 0.12);
+  --color-line-strong: rgb(43 31 23 / 0.2);
+  --color-accent: var(--palette-terracotta-700);
+  --color-accent-hover: var(--palette-terracotta-800);
+  --color-accent-contrast: var(--palette-white);
+  --color-highlight: var(--palette-ochre-400);
+  --color-rating: var(--palette-ochre-600);
+  --color-rating-empty: var(--palette-sand-300);
+  --color-track: var(--palette-sand-200);
+  --color-art-clay: var(--palette-clay-400);
+  --color-art-olive: var(--palette-olive-500);
+  --color-art-terracotta: var(--palette-terracotta-500);
+  --color-art-umber: var(--palette-umber-500);
+  --color-art-ochre: var(--palette-ochre-400);
+  --color-art-sage: var(--palette-sage-400);
+  --color-art-moss: var(--palette-olive-700);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-pill: 999px;
+
+  --shadow-raise: 0 16px 32px rgb(43 31 23 / 0.14);
+  --shadow-float: 0 16px 32px rgb(43 31 23 / 0.16);
+
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@utility container {
   width: 100%;
-  height: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1200px;
+
+  @media (min-width: 720px) {
+    padding-inline: 32px;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  }
 }

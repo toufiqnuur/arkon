@@ -1,0 +1,27 @@
+import { config } from "dotenv";
+import { z } from "zod";
+
+config({ path: ".env.local", quiet: true });
+
+const serverEnvSchema = z.object({
+  DATABASE_URL: z.string().min(1, "DATABASE_URL wajib diisi"),
+  BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET minimal 32 karakter"),
+  BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  AWS_ENDPOINT_URL_S3: z.url("AWS_ENDPOINT_URL_S3 harus berupa URL"),
+  AWS_REGION: z.string().min(1, "AWS_REGION wajib diisi"),
+  AWS_ACCESS_KEY_ID: z.string().min(1, "AWS_ACCESS_KEY_ID wajib diisi"),
+  AWS_SECRET_ACCESS_KEY: z.string().min(1, "AWS_SECRET_ACCESS_KEY wajib diisi"),
+  AWS_BUCKET_NAME: z.string().min(1, "AWS_BUCKET_NAME wajib diisi"),
+});
+
+const parsedEnv = serverEnvSchema.safeParse(process.env);
+
+if (!parsedEnv.success) {
+  const details = parsedEnv.error.issues
+    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+    .join("\n");
+
+  throw new Error(`Konfigurasi environment tidak valid:\n${details}`);
+}
+
+export const env = parsedEnv.data;

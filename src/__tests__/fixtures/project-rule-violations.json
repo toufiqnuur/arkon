@@ -1,0 +1,23 @@
+{
+  "src/app/dashboard/page.tsx": "\"use client\";\nimport { db } from \"@/lib/db/client\";\n",
+  "src/app/dashboard/other.tsx": "\"use client\";\nimport { redirect } from \"next/navigation\";\n",
+  "src/app/accounts/page.tsx": "\"use cache\";\nexport default function Page() {}\n",
+  "src/components/client-widget.tsx": "\"use client\";\nconst value = window.localStorage.getItem(\"token\");\nexport function Widget() { return null; }\n",
+  "src/components/legacy.tsx": "export const experimental_ppr = true;\nexport function Legacy() { return null; }\n",
+  "src/components/colored.tsx": "export function Colored() { return <div className=\"bg-red-500 text-white\" />; }\n",
+  "src/components/enum.ts": "export enum Status { Draft = \"draft\" }\n",
+  "src/features/artists/queries.ts": "export const options = { queryKey: \"artists\", queryFn: async () => null };\n",
+  "src/features/artists/legacy-query.ts": "export const options = { prefetchQuery: async () => null };\n",
+  "src/features/artists/lib/socket.ts": "import { WebSocketServer } from \"ws\";\nexport const server = new WebSocketServer({ port: 3001 });\n",
+  "src/features/artists/BadName.tsx": "export function BadName() { return null; }\n",
+  "src/features/artists/components/default-export.tsx": "export default function DefaultExport() { return null; }\n",
+  "src/features/artists/index.ts": "export const value = 1;\n",
+  "src/features/artists/dashboard-schema.ts": "export const schema = z.object({ passwordHash: z.string() });\n",
+  "src/features/artists/inline.ts": "export const schema = z.object({ name: z.string() });\n",
+  "src/features/artists/service.ts": "export const service = () => null;\n",
+  "src/app/api/public/route.ts": "export async function POST(request: Request) { const body = await request.json(); return Response.json(body); }\n",
+  "src/features/artists/__tests__/component.test.tsx": "import { render } from \"@testing-library/react\";\nit(\"x\", () => { render(null); });\n",
+  "src/features/artists/hooks.ts": "export function useThing() { return useState(0); }\n",
+  "src/features/contoh/components/contoh-form.tsx": "export function ContohForm() {\n  return null;\n}\n",
+  "src/app/profile/page.tsx": "import { ProfileView } from \"@/features/users/components/profile-view\";\nexport default function ProfilePage() { return <ProfileView />; }\n"
+}

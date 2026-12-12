@@ -1,0 +1,33 @@
+import "server-only";
+
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+
+import { env } from "@/lib/config/env";
+import { db } from "@/lib/db/client";
+
+export const auth = betterAuth({
+  appName: "Arkon",
+  baseURL: env.BETTER_AUTH_URL,
+  secret: env.BETTER_AUTH_SECRET,
+  database: drizzleAdapter(db, { provider: "pg" }),
+  emailAndPassword: {
+    enabled: process.env.NODE_ENV !== "production",
+    minPasswordLength: 8,
+  },
+  advanced: {
+    database: {
+      generateId: "uuid",
+    },
+  },
+  user: {
+    additionalFields: {
+      role: {
+        type: ["user", "artist"],
+        required: true,
+        defaultValue: "user",
+        input: false,
+      },
+    },
+  },
+});

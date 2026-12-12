@@ -1,0 +1,2542 @@
+openapi: 3.1.0
+info:
+  title: Arkon API
+  version: 0.1.0
+  description: Kontrak API Platform Seniman Tradisional Arkon.
+servers:
+  - url: /
+tags:
+  - name: Dashboard
+    description: Endpoint dashboard seniman.
+  - name: Akun
+    description: Endpoint area akun pengguna.
+  - name: Chat
+    description: Endpoint percakapan pengguna dan seniman.
+  - name: Storage
+    description: Endpoint upload media.
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: better-auth.session_token
+  schemas:
+    DashboardOverviewResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/DashboardOverview"
+      required:
+        - ok
+        - data
+    DashboardOverview:
+      type: object
+      properties:
+        artist:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+              format: uuid
+            slug:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+            displayName:
+              type: string
+              minLength: 1
+          required:
+            - id
+            - slug
+            - displayName
+        totals:
+          type: object
+          properties:
+            activeServices:
+              type: integer
+              minimum: 0
+            reviews:
+              type: integer
+              minimum: 0
+          required:
+            - activeServices
+            - reviews
+        latestServices:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type: string
+                minLength: 1
+              status:
+                type: string
+                enum:
+                  - draft
+                  - active
+              priceMin:
+                type:
+                  - integer
+                  - "null"
+                minimum: 0
+              priceMax:
+                type:
+                  - integer
+                  - "null"
+                minimum: 0
+              priceNote:
+                type:
+                  - string
+                  - "null"
+              updatedAt:
+                type: string
+                format: date-time
+            required:
+              - id
+              - title
+              - status
+              - priceMin
+              - priceMax
+              - priceNote
+              - updatedAt
+      required:
+        - artist
+        - totals
+        - latestServices
+    DashboardErrorResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            fields:
+              type: object
+              additionalProperties:
+                type: string
+          required:
+            - code
+            - message
+      required:
+        - ok
+        - error
+    DashboardArtistPageResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/DashboardArtistPageData"
+      required:
+        - ok
+        - data
+    DashboardArtistPageData:
+      type: object
+      properties:
+        page:
+          $ref: "#/components/schemas/DashboardArtistPage"
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              slug:
+                type: string
+              name:
+                type: string
+            required:
+              - id
+              - slug
+              - name
+      required:
+        - page
+        - categories
+    DashboardArtistPage:
+      type:
+        - object
+        - "null"
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        displayName:
+          type: string
+          minLength: 1
+        tagline:
+          type:
+            - string
+            - "null"
+        about:
+          type:
+            - string
+            - "null"
+        logoKey:
+          type:
+            - string
+            - "null"
+        bannerKey:
+          type:
+            - string
+            - "null"
+        logoUrl:
+          type:
+            - string
+            - "null"
+          format: uri
+        bannerUrl:
+          type:
+            - string
+            - "null"
+          format: uri
+        categoryId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        category:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+              format: uuid
+            slug:
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - slug
+            - name
+        city:
+          type:
+            - string
+            - "null"
+        region:
+          type:
+            - string
+            - "null"
+        isPublished:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - slug
+        - displayName
+        - tagline
+        - about
+        - logoKey
+        - bannerKey
+        - logoUrl
+        - bannerUrl
+        - categoryId
+        - category
+        - city
+        - region
+        - isPublished
+        - updatedAt
+    UpdateArtistPage:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 128
+        tagline:
+          type: string
+          maxLength: 200
+        about:
+          type: string
+          maxLength: 5000
+        logoKey:
+          type:
+            - string
+            - "null"
+          pattern: ^artist-pages\/[0-9a-f-]{36}\/logo\/[0-9a-f-]{36}\.(jpg|png|webp)$
+        bannerKey:
+          type:
+            - string
+            - "null"
+          pattern: ^artist-pages\/[0-9a-f-]{36}\/banner\/[0-9a-f-]{36}\.(jpg|png|webp)$
+        categoryId:
+          type: string
+        city:
+          type: string
+          maxLength: 128
+        region:
+          type: string
+          maxLength: 128
+        isPublished:
+          type: boolean
+      required:
+        - slug
+        - displayName
+        - tagline
+        - about
+        - logoKey
+        - bannerKey
+        - categoryId
+        - city
+        - region
+        - isPublished
+      additionalProperties: false
+    ArtistMediaDeleteResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            key:
+              type: string
+            deleted:
+              type: boolean
+              enum:
+                - true
+          required:
+            - key
+            - deleted
+      required:
+        - ok
+        - data
+    ArtistMediaDeleteRequest:
+      type: object
+      properties:
+        key:
+          type: string
+          pattern: ^artist-pages\/[0-9a-f-]{36}\/(logo|banner)\/[0-9a-f-]{36}\.(jpg|png|webp)$
+      required:
+        - key
+      additionalProperties: false
+    DashboardReviewsResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/DashboardReviewsData"
+      required:
+        - ok
+        - data
+    DashboardReviewsData:
+      type: object
+      properties:
+        artist:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+              format: uuid
+            slug:
+              type: string
+            displayName:
+              type: string
+              minLength: 1
+          required:
+            - id
+            - slug
+            - displayName
+        summary:
+          type: object
+          properties:
+            total:
+              type: integer
+              minimum: 0
+            averageRating:
+              type:
+                - number
+                - "null"
+              minimum: 1
+              maximum: 5
+            withComment:
+              type: integer
+              minimum: 0
+            distribution:
+              $ref: "#/components/schemas/DashboardRatingDistribution"
+          required:
+            - total
+            - averageRating
+            - withComment
+            - distribution
+        reviews:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardReview"
+      required:
+        - artist
+        - summary
+        - reviews
+    DashboardRatingDistribution:
+      type: object
+      properties:
+        five:
+          type: integer
+          minimum: 0
+        four:
+          type: integer
+          minimum: 0
+        three:
+          type: integer
+          minimum: 0
+        two:
+          type: integer
+          minimum: 0
+        one:
+          type: integer
+          minimum: 0
+      required:
+        - five
+        - four
+        - three
+        - two
+        - one
+    DashboardReview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type:
+            - string
+            - "null"
+        reviewerName:
+          type: string
+          minLength: 1
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - rating
+        - comment
+        - reviewerName
+        - createdAt
+    DashboardProfileResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/DashboardProfile"
+      required:
+        - ok
+        - data
+    DashboardProfile:
+      type: object
+      properties:
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+              minLength: 1
+            email:
+              type: string
+              format: email
+            emailVerified:
+              type: boolean
+            image:
+              type:
+                - string
+                - "null"
+              format: uri
+            role:
+              type: string
+              enum:
+                - user
+                - artist
+            createdAt:
+              type: string
+              format: date-time
+          required:
+            - id
+            - name
+            - email
+            - emailVerified
+            - image
+            - role
+            - createdAt
+        providers:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        artistPage:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+              format: uuid
+            slug:
+              type: string
+            displayName:
+              type: string
+              minLength: 1
+            isPublished:
+              type: boolean
+          required:
+            - id
+            - slug
+            - displayName
+            - isPublished
+      required:
+        - user
+        - providers
+        - artistPage
+    DashboardServicesResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/DashboardServicesData"
+      required:
+        - ok
+        - data
+    DashboardServicesData:
+      type: object
+      properties:
+        artist:
+          type:
+            - object
+            - "null"
+          properties:
+            id:
+              type: string
+              format: uuid
+            displayName:
+              type: string
+              minLength: 1
+          required:
+            - id
+            - displayName
+        totals:
+          type: object
+          properties:
+            all:
+              type: integer
+              minimum: 0
+            active:
+              type: integer
+              minimum: 0
+            draft:
+              type: integer
+              minimum: 0
+            archived:
+              type: integer
+              minimum: 0
+          required:
+            - all
+            - active
+            - draft
+            - archived
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardService"
+      required:
+        - artist
+        - totals
+        - services
+    DashboardService:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        priceMin:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceMax:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceNote:
+          type:
+            - string
+            - "null"
+        durationNote:
+          type:
+            - string
+            - "null"
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+        archivedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        sortOrder:
+          type: integer
+        imageCount:
+          type: integer
+          minimum: 0
+        images:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardServiceImage"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - description
+        - priceMin
+        - priceMax
+        - priceNote
+        - durationNote
+        - status
+        - archivedAt
+        - sortOrder
+        - imageCount
+        - images
+        - createdAt
+        - updatedAt
+    DashboardServiceImage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        imageKey:
+          type: string
+        imageUrl:
+          type: string
+          format: uri
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - imageKey
+        - imageUrl
+        - sortOrder
+    DashboardServiceFilter:
+      type: string
+      enum:
+        - all
+        - active
+        - draft
+        - archived
+    DashboardServiceCreateResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+          required:
+            - id
+      required:
+        - ok
+        - data
+    CreateService:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 128
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        priceMin:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceMax:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceNote:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+        durationNote:
+          anyOf:
+            - type: string
+              maxLength: 128
+            - type: "null"
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+        sortOrder:
+          type: integer
+          minimum: 0
+      required:
+        - title
+        - description
+        - priceMin
+        - priceMax
+        - priceNote
+        - durationNote
+        - status
+        - sortOrder
+      additionalProperties: false
+    DashboardServiceUpdateResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            updatedAt:
+              type: string
+              format: date-time
+          required:
+            - id
+            - updatedAt
+      required:
+        - ok
+        - data
+    UpdateService:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 128
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        priceMin:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceMax:
+          type:
+            - integer
+            - "null"
+          minimum: 0
+        priceNote:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+        durationNote:
+          anyOf:
+            - type: string
+              maxLength: 128
+            - type: "null"
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+        sortOrder:
+          type: integer
+          minimum: 0
+      required:
+        - title
+        - description
+        - priceMin
+        - priceMax
+        - priceNote
+        - durationNote
+        - status
+        - sortOrder
+      additionalProperties: false
+    DashboardServiceImagesResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            images:
+              type: array
+              items:
+                $ref: "#/components/schemas/DashboardServiceImage"
+          required:
+            - id
+            - images
+      required:
+        - ok
+        - data
+    UpdateServiceImages:
+      type: object
+      properties:
+        imageKeys:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServiceImageKey"
+          maxItems: 6
+      required:
+        - imageKeys
+      additionalProperties: false
+    ServiceImageKey:
+      type: string
+      pattern: ^services\/[0-9a-f-]{36}\/images\/[0-9a-f-]{36}\.(jpg|png|webp)$
+    DashboardServiceImagesCleanupResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            deletedKeys:
+              type: array
+              items:
+                type: string
+          required:
+            - id
+            - deletedKeys
+      required:
+        - ok
+        - data
+    DashboardServiceArchiveResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            archivedAt:
+              type:
+                - string
+                - "null"
+              format: date-time
+          required:
+            - id
+            - archivedAt
+      required:
+        - ok
+        - data
+    UpdateServiceArchive:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+            - archive
+            - restore
+      required:
+        - action
+      additionalProperties: false
+    DashboardServiceDeleteResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            deleted:
+              type: boolean
+              enum:
+                - true
+          required:
+            - id
+            - deleted
+      required:
+        - ok
+        - data
+    UploadPresignResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            uploadUrl:
+              type: string
+              format: uri
+            key:
+              type: string
+              minLength: 1
+            publicUrl:
+              type: string
+              format: uri
+            expiresIn:
+              type: integer
+              exclusiveMinimum: 0
+          required:
+            - uploadUrl
+            - key
+            - publicUrl
+            - expiresIn
+      required:
+        - ok
+        - data
+    StorageErrorResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+          required:
+            - code
+            - message
+      required:
+        - ok
+        - error
+    AccountProfileResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/AccountProfile"
+      required:
+        - ok
+        - data
+    AccountProfile:
+      type: object
+      properties:
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+              minLength: 1
+            email:
+              type: string
+              format: email
+            emailVerified:
+              type: boolean
+            image:
+              type:
+                - string
+                - "null"
+              format: uri
+            role:
+              type: string
+              enum:
+                - user
+                - artist
+            createdAt:
+              type: string
+              format: date-time
+          required:
+            - id
+            - name
+            - email
+            - emailVerified
+            - image
+            - role
+            - createdAt
+        providers:
+          type: array
+          items:
+            type: string
+            minLength: 1
+      required:
+        - user
+        - providers
+    AccountReviewsResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/AccountReviewsData"
+      required:
+        - ok
+        - data
+    AccountReviewsData:
+      type: object
+      properties:
+        reviews:
+          type: array
+          items:
+            $ref: "#/components/schemas/AccountReview"
+      required:
+        - reviews
+    AccountReview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type:
+            - string
+            - "null"
+        reply:
+          type:
+            - string
+            - "null"
+        repliedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        artist:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            slug:
+              type: string
+            displayName:
+              type: string
+              minLength: 1
+          required:
+            - id
+            - slug
+            - displayName
+      required:
+        - id
+        - rating
+        - comment
+        - reply
+        - repliedAt
+        - createdAt
+        - artist
+    ChatConversationsResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/ChatConversationsData"
+      required:
+        - ok
+        - data
+    ChatConversationsData:
+      type: object
+      properties:
+        conversations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatConversation"
+      required:
+        - conversations
+    ChatConversation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        participant:
+          $ref: "#/components/schemas/ChatParticipant"
+        artist:
+          $ref: "#/components/schemas/ChatArtistSummary"
+        lastMessage:
+          $ref: "#/components/schemas/ChatMessage"
+        unreadCount:
+          type: integer
+          minimum: 0
+        lastMessageAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - participant
+        - artist
+        - lastMessage
+        - unreadCount
+        - lastMessageAt
+        - createdAt
+    ChatParticipant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+        imageUrl:
+          type:
+            - string
+            - "null"
+          format: uri
+      required:
+        - id
+        - name
+        - imageUrl
+    ChatArtistSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+          minLength: 1
+        displayName:
+          type: string
+          minLength: 1
+        categoryName:
+          type:
+            - string
+            - "null"
+        city:
+          type:
+            - string
+            - "null"
+        region:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+        - slug
+        - displayName
+        - categoryName
+        - city
+        - region
+    ChatMessage:
+      type:
+        - object
+        - "null"
+      properties:
+        id:
+          type: string
+          format: uuid
+        conversationId:
+          type: string
+          format: uuid
+        senderId:
+          type: string
+          format: uuid
+        body:
+          type: string
+          minLength: 1
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - conversationId
+        - senderId
+        - body
+        - createdAt
+    ChatErrorResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              minLength: 1
+            message:
+              type: string
+              minLength: 1
+            fields:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type: string
+          required:
+            - code
+            - message
+      required:
+        - ok
+        - error
+    CreateChatConversationResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            conversation:
+              $ref: "#/components/schemas/ChatConversation"
+          required:
+            - conversation
+      required:
+        - ok
+        - data
+    CreateChatConversationRequest:
+      type: object
+      properties:
+        artistSlug:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      required:
+        - artistSlug
+      additionalProperties: false
+    ChatConversationResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/ChatConversation"
+      required:
+        - ok
+        - data
+    ChatMessagesResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/ChatMessagesData"
+      required:
+        - ok
+        - data
+    ChatMessagesData:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required:
+        - messages
+    SendChatMessageResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            message:
+              $ref: "#/components/schemas/ChatMessage"
+          required:
+            - message
+      required:
+        - ok
+        - data
+    SendChatMessageRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+        - body
+      additionalProperties: false
+    MarkChatConversationReadResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            conversationId:
+              type: string
+              format: uuid
+            readAt:
+              type: string
+              format: date-time
+          required:
+            - conversationId
+            - readAt
+      required:
+        - ok
+        - data
+    ChatRealtimeTokenResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+              minLength: 1
+            expiresAt:
+              type: string
+              format: date-time
+          required:
+            - token
+            - expiresAt
+      required:
+        - ok
+        - data
+  parameters: {}
+paths:
+  /api/dashboard/overview:
+    get:
+      summary: Ambil ringkasan dashboard seniman
+      description: Mengembalikan jumlah layanan aktif, jumlah ulasan, dan lima layanan
+        terbaru milik seniman yang sedang masuk.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Ringkasan dashboard berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardOverviewResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data dashboard gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/artist-page:
+    get:
+      summary: Ambil halaman artist dashboard
+      description: Mengembalikan data halaman artist milik seniman yang sedang masuk
+        beserta daftar kategori.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Data halaman artist berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardArtistPageResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data halaman artist gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+    patch:
+      summary: Perbarui halaman artist dashboard
+      description: Membuat atau memperbarui halaman artist milik seniman yang sedang masuk.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateArtistPage"
+      responses:
+        "200":
+          description: Halaman artist berhasil disimpan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardArtistPageResponse"
+        "400":
+          description: Data halaman tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "409":
+          description: Slug halaman sudah digunakan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Halaman artist gagal disimpan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/artist-page/media:
+    delete:
+      summary: Bersihkan media halaman yang belum tersimpan
+      description: Menghapus object media yang sudah terunggah tetapi belum dikaitkan
+        ke halaman artist.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArtistMediaDeleteRequest"
+      responses:
+        "200":
+          description: Media berhasil dibersihkan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArtistMediaDeleteResponse"
+        "400":
+          description: Key media tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman atau media bukan miliknya.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Halaman artist tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "409":
+          description: Media sedang digunakan oleh halaman artist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Media gagal dibersihkan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/reviews:
+    get:
+      summary: Ambil ulasan dashboard seniman
+      description: Mengembalikan ringkasan rating dan seluruh ulasan untuk halaman
+        artist milik seniman yang sedang masuk.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Data ulasan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardReviewsResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data ulasan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/profile:
+    get:
+      summary: Ambil profil akun dashboard seniman
+      description: Mengembalikan informasi akun, metode login, dan ringkasan halaman
+        artist milik seniman yang sedang masuk.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Data profil berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardProfileResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data profil gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/services:
+    get:
+      summary: Ambil daftar layanan dashboard
+      description: Mengembalikan daftar layanan milik seniman yang sedang masuk
+        beserta jumlah data pada setiap filter status.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/DashboardServiceFilter"
+          required: false
+          name: filter
+          in: query
+      responses:
+        "200":
+          description: Daftar layanan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServicesResponse"
+        "400":
+          description: Filter layanan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Daftar layanan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+    post:
+      summary: Tambah layanan
+      description: Membuat layanan baru untuk halaman artist milik seniman yang sedang
+        masuk. Gambar diunggah terpisah setelah layanan dibuat.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateService"
+      responses:
+        "201":
+          description: Layanan berhasil dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceCreateResponse"
+        "400":
+          description: Data layanan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Layanan gagal dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/services/{id}:
+    put:
+      summary: Perbarui layanan
+      description: Memperbarui data layanan milik seniman yang sedang masuk.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateService"
+      responses:
+        "200":
+          description: Layanan berhasil diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceUpdateResponse"
+        "400":
+          description: ID atau data layanan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Layanan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Layanan gagal diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+    patch:
+      summary: Arsipkan atau pulihkan layanan
+      description: Mengubah status arsip layanan milik seniman yang sedang masuk tanpa
+        menghapus data layanan.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateServiceArchive"
+      responses:
+        "200":
+          description: Status arsip layanan berhasil diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceArchiveResponse"
+        "400":
+          description: ID atau aksi layanan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Layanan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Status arsip layanan gagal diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+    delete:
+      summary: Hapus layanan
+      description: Menghapus layanan milik seniman yang sedang masuk beserta media
+        terkait secara permanen.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: Layanan berhasil dihapus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceDeleteResponse"
+        "400":
+          description: ID layanan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Layanan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Layanan gagal dihapus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/dashboard/services/{id}/images:
+    put:
+      summary: Ganti daftar gambar layanan
+      description: Mengganti seluruh daftar gambar layanan dengan key yang diunggah
+        melalui URL presigned.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateServiceImages"
+      responses:
+        "200":
+          description: Daftar gambar layanan berhasil disimpan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceImagesResponse"
+        "400":
+          description: ID atau key gambar tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Layanan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Gambar layanan gagal disimpan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+    delete:
+      summary: Bersihkan gambar layanan yang tidak terpakai
+      description: Menghapus object gambar yang sudah terunggah tetapi belum dikaitkan
+        ke layanan.
+      tags:
+        - Dashboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateServiceImages"
+      responses:
+        "200":
+          description: Gambar layanan berhasil dibersihkan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardServiceImagesCleanupResponse"
+        "400":
+          description: ID atau key gambar tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "404":
+          description: Layanan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Gambar layanan gagal dibersihkan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/upload/presign:
+    post:
+      summary: Buat URL upload avatar
+      description: Membuat URL presigned untuk mengunggah avatar langsung ke object
+        storage tanpa mengirim credential storage melalui browser.
+      tags:
+        - Storage
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    purpose:
+                      type: string
+                      enum:
+                        - avatar
+                    contentType:
+                      type: string
+                      enum:
+                        - image/jpeg
+                        - image/png
+                        - image/webp
+                    contentLength:
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 2097152
+                  required:
+                    - purpose
+                    - contentType
+                    - contentLength
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    purpose:
+                      type: string
+                      enum:
+                        - artist-logo
+                    contentType:
+                      type: string
+                      enum:
+                        - image/jpeg
+                        - image/png
+                        - image/webp
+                    contentLength:
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 2097152
+                  required:
+                    - purpose
+                    - contentType
+                    - contentLength
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    purpose:
+                      type: string
+                      enum:
+                        - artist-banner
+                    contentType:
+                      type: string
+                      enum:
+                        - image/jpeg
+                        - image/png
+                        - image/webp
+                    contentLength:
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 2097152
+                  required:
+                    - purpose
+                    - contentType
+                    - contentLength
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    purpose:
+                      type: string
+                      enum:
+                        - service-image
+                    serviceId:
+                      type: string
+                      format: uuid
+                    contentType:
+                      type: string
+                      enum:
+                        - image/jpeg
+                        - image/png
+                        - image/webp
+                    contentLength:
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 2097152
+                  required:
+                    - purpose
+                    - serviceId
+                    - contentType
+                    - contentLength
+                  additionalProperties: false
+      responses:
+        "200":
+          description: URL upload berhasil dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadPresignResponse"
+        "400":
+          description: Metadata file tidak valid atau kuota bucket tercapai.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageErrorResponse"
+        "403":
+          description: Pengguna bukan seniman.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageErrorResponse"
+        "500":
+          description: URL upload gagal dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageErrorResponse"
+  /api/accounts/profile:
+    get:
+      summary: Ambil profil akun pengguna
+      description: Mengembalikan informasi akun dan metode login milik pengguna yang
+        sedang masuk.
+      tags:
+        - Akun
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Data profil berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountProfileResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan pengguna biasa.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data profil gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/accounts/reviews:
+    get:
+      summary: Ambil ulasan milik pengguna
+      description: Mengembalikan seluruh ulasan yang ditulis pengguna yang sedang
+        masuk beserta balasan seniman.
+      tags:
+        - Akun
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Data ulasan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountReviewsResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "403":
+          description: Pengguna bukan pengguna biasa.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+        "500":
+          description: Data ulasan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardErrorResponse"
+  /api/conversations:
+    get:
+      summary: Ambil daftar percakapan
+      description: Mengembalikan percakapan yang dapat diakses oleh pengguna atau
+        seniman yang sedang masuk.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Daftar percakapan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationsResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Daftar percakapan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+    post:
+      summary: Mulai percakapan dengan seniman
+      description: Membuat atau mengambil percakapan antara pengguna yang sedang masuk
+        dan halaman seniman tertentu.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateChatConversationRequest"
+      responses:
+        "201":
+          description: Percakapan berhasil disiapkan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateChatConversationResponse"
+        "400":
+          description: Data percakapan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "403":
+          description: Pengguna bukan pengunjung atau tidak dapat menghubungi halaman
+            sendiri.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "404":
+          description: Halaman seniman tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Percakapan gagal dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+  /api/conversations/{conversationId}:
+    get:
+      summary: Ambil detail percakapan
+      description: Mengembalikan detail percakapan jika pengguna yang sedang masuk
+        memiliki akses ke percakapan tersebut.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: conversationId
+          in: path
+      responses:
+        "200":
+          description: Detail percakapan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationResponse"
+        "400":
+          description: ID percakapan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "403":
+          description: Pengguna tidak memiliki akses ke percakapan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "404":
+          description: Percakapan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Detail percakapan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+  /api/conversations/{conversationId}/messages:
+    get:
+      summary: Ambil pesan percakapan
+      description: Mengembalikan hingga 100 pesan terbaru dari percakapan yang dapat
+        diakses pengguna yang sedang masuk.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: conversationId
+          in: path
+      responses:
+        "200":
+          description: Pesan berhasil dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessagesResponse"
+        "400":
+          description: ID percakapan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "403":
+          description: Pengguna tidak memiliki akses ke percakapan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "404":
+          description: Percakapan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Pesan gagal dimuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+    post:
+      summary: Kirim pesan
+      description: Menyimpan pesan baru pada percakapan yang dapat diakses pengguna
+        yang sedang masuk.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: conversationId
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendChatMessageRequest"
+      responses:
+        "201":
+          description: Pesan berhasil dikirim.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendChatMessageResponse"
+        "400":
+          description: ID percakapan atau isi pesan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "403":
+          description: Pengguna tidak memiliki akses ke percakapan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "404":
+          description: Percakapan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Pesan gagal dikirim.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+  /api/conversations/{conversationId}/read:
+    post:
+      summary: Tandai percakapan sudah dibaca
+      description: Memperbarui waktu baca peserta aktif pada sebuah percakapan.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: conversationId
+          in: path
+      responses:
+        "200":
+          description: Status baca berhasil diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarkChatConversationReadResponse"
+        "400":
+          description: ID percakapan tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "403":
+          description: Pengguna tidak memiliki akses ke percakapan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "404":
+          description: Percakapan tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+        "500":
+          description: Status baca gagal diperbarui.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+  /api/chat/token:
+    get:
+      summary: Buat token realtime chat lokal
+      description: Membuat token singkat untuk koneksi WebSocket realtime lokal.
+        Implementasi production akan menggunakan Ably.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Token realtime berhasil dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatRealtimeTokenResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+webhooks: {}
