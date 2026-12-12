@@ -2,7 +2,6 @@ import "server-only";
 
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-
 import { env } from "@/lib/config/env";
 import { db } from "@/lib/db/client";
 
@@ -14,6 +13,12 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: process.env.NODE_ENV !== "production",
     minPasswordLength: 8,
+  },
+  socialProviders: {
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
   },
   advanced: {
     database: {
