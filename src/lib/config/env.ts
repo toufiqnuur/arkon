@@ -7,6 +7,8 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL wajib diisi"),
   BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET minimal 32 karakter"),
   BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  GOOGLE_CLIENT_ID: z.string().min(1, "GOOGLE_CLIENT_ID wajib diisi"),
+  GOOGLE_CLIENT_SECRET: z.string().min(1, "GOOGLE_CLIENT_SECRET wajib diisi"),
   AWS_ENDPOINT_URL_S3: z.url("AWS_ENDPOINT_URL_S3 harus berupa URL"),
   AWS_REGION: z.string().min(1, "AWS_REGION wajib diisi"),
   AWS_ACCESS_KEY_ID: z.string().min(1, "AWS_ACCESS_KEY_ID wajib diisi"),
