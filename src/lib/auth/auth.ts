@@ -2,7 +2,13 @@ import "server-only";
 
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { getOAuthState } from "better-auth/api";
 import { oAuthProxy } from "better-auth/plugins";
+import {
+  REGISTRATION_ROLE_CONTEXT_KEY,
+  resolveRegistrationRole,
+} from "@/lib/auth/registration-role";
+import { registrationRolePlugin } from "@/lib/auth/registration-role-plugin";
 import { env } from "@/lib/config/env";
 import { db } from "@/lib/db/client";
 
@@ -20,16 +26,20 @@ export const auth = betterAuth({
     google: {
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET,
+      disableImplicitSignUp: true,
     },
   },
-  plugins: env.OAUTH_PROXY_PRODUCTION_URL
-    ? [
-        oAuthProxy({
-          productionURL: env.OAUTH_PROXY_PRODUCTION_URL,
-          secret: env.OAUTH_PROXY_SECRET,
-        }),
-      ]
-    : [],
+  plugins: [
+    registrationRolePlugin(),
+    ...(env.OAUTH_PROXY_PRODUCTION_URL
+      ? [
+          oAuthProxy({
+            productionURL: env.OAUTH_PROXY_PRODUCTION_URL,
+            secret: env.OAUTH_PROXY_SECRET,
+          }),
+        ]
+      : []),
+  ],
   advanced: {
     database: {
       generateId: "uuid",
@@ -38,19 +48,16 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        async before(user, context) {
-          const providerId =
-            context?.params?.id ??
-            (typeof context?.body?.provider === "string" ? context.body.provider : undefined);
-
-          if (providerId !== "google") {
-            return;
-          }
+        async before(user) {
+          const oauthState = await getOAuthState().catch(() => null);
+          const role = resolveRegistrationRole(
+            oauthState?.serverContext?.[REGISTRATION_ROLE_CONTEXT_KEY],
+          );
 
           return {
             data: {
               ...user,
-              role: "artist",
+              role,
             },
           };
         },

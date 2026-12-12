@@ -73,6 +73,7 @@ Semua perintah ada di `package.json` (`bun run <script>`). Jangan memakai `bunx`
 | `/explore`        | direktori + filter kategori/provinsi (PPR, paginasi server 12/halaman) |
 | `/seniman/[slug]` | profil publik + ulasan (PPR)                                           |
 | `/auth/login`     | login Google + akun demo khusus development                            |
+| `/auth/register`  | pendaftaran Google sebagai seniman atau pengguna                       |
 | `/dashboard/*`    | area seniman: overview, panggung, layanan, ulasan, profiles (CSR)      |
 | `/dashboard/chat` | kotak masuk seniman (CSR, realtime lokal)                              |
 | `/pesan`          | kotak masuk pengguna + mulai chat dari profil seniman (CSR)            |
@@ -114,7 +115,7 @@ Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`, lalu daftarkan redirect URI O
 {BETTER_AUTH_URL}/api/auth/callback/google
 ```
 
-Contoh lokal: `http://localhost:3000/api/auth/callback/google`. Nilai `BETTER_AUTH_URL` harus sama dengan origin aplikasi yang sedang digunakan. Akun Google baru dibuat sebagai role `artist`, sesuai alur login seniman yang sebelumnya memakai tombol dummy.
+Contoh lokal: `http://localhost:3000/api/auth/callback/google`. Nilai `BETTER_AUTH_URL` harus sama dengan origin aplikasi yang sedang digunakan. Login Google hanya masuk ke akun yang sudah terdaftar. Akun baru dibuat melalui `/auth/register`, dengan pilihan role `artist` atau `user`; role tersebut hanya diterapkan ketika akun Google pertama kali dibuat.
 
 ## Keputusan yang tidak bisa dilint
 

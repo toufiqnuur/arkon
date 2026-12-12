@@ -3,8 +3,13 @@
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
+import type { RegistrationRole } from "@/lib/auth/registration-role";
 
-export function SocialLoginButton() {
+interface SocialLoginButtonProps {
+  registrationRole?: RegistrationRole;
+}
+
+export function SocialLoginButton({ registrationRole }: SocialLoginButtonProps) {
   const [isPending, setIsPending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -19,11 +24,26 @@ export function SocialLoginButton() {
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard",
+        callbackURL:
+          registrationRole === "artist"
+            ? "/dashboard"
+            : registrationRole === "user"
+              ? "/"
+              : "/dashboard",
+        ...(registrationRole
+          ? {
+              requestSignUp: true,
+              additionalData: { role: registrationRole },
+            }
+          : {}),
       });
 
       if (result.error) {
-        setErrorMessage("Login Google gagal. Silakan coba lagi.");
+        setErrorMessage(
+          registrationRole
+            ? "Pendaftaran Google gagal. Silakan coba lagi."
+            : "Login Google gagal. Silakan coba lagi.",
+        );
         setIsPending(false);
       }
     } catch {
@@ -41,7 +61,11 @@ export function SocialLoginButton() {
         aria-busy={isPending}
         className="w-full rounded-md border border-line-strong bg-field px-4 py-2.5 text-sm font-medium text-ink hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Memproses..." : "Masuk dengan Google"}
+        {isPending
+          ? "Memproses..."
+          : registrationRole
+            ? "Daftar dengan Google"
+            : "Masuk dengan Google"}
       </button>
 
       {errorMessage ? (

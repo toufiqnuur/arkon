@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { DemoLoginButton } from "@/features/auth/components/demo-login-button";
 import { SocialLoginButton } from "@/features/auth/components/social-login-button";
 
@@ -16,6 +18,24 @@ export function LoginPanel({ dummyEnabled }: LoginPanelProps) {
 
         <div className="mt-6">
           <SocialLoginButton />
+        </div>
+
+        <div className="mt-6 border-t border-line pt-5">
+          <p className="text-sm font-medium text-ink">Belum punya akun?</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <Link
+              href="/auth/register?role=artist"
+              className="rounded-md border border-line-strong bg-field px-3 py-2 text-center text-sm font-medium text-ink hover:bg-surface"
+            >
+              Daftar sebagai seniman
+            </Link>
+            <Link
+              href="/auth/register?role=user"
+              className="rounded-md border border-line-strong bg-field px-3 py-2 text-center text-sm font-medium text-ink hover:bg-surface"
+            >
+              Daftar sebagai pengguna
+            </Link>
+          </div>
         </div>
 
         {dummyEnabled ? (
