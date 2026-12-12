@@ -3,9 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const replace = vi.hoisted(() => vi.fn());
 const signInSocial = vi.hoisted(() => vi.fn());
-const searchParams = vi.hoisted(() => new URLSearchParams("role=artist"));
 
 vi.mock("@/lib/auth/auth-client", () => ({
   authClient: {
@@ -15,16 +13,9 @@ vi.mock("@/lib/auth/auth-client", () => ({
   },
 }));
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => "/auth/register",
-  useRouter: () => ({ replace }),
-  useSearchParams: () => searchParams,
-}));
-
 const { RegisterPanel } = await import("../components/register-pages");
 
 beforeEach(() => {
-  searchParams.set("role", "artist");
   signInSocial.mockResolvedValue({
     data: {
       redirect: true,
@@ -40,7 +31,7 @@ afterEach(() => {
 });
 
 describe("RegisterPanel", () => {
-  it("mendaftarkan akun seniman melalui Google", async () => {
+  it("memulai pendaftaran Google menuju onboarding", async () => {
     render(<RegisterPanel />);
 
     fireEvent.click(screen.getByRole("button", { name: "Daftar dengan Google" }));
@@ -48,34 +39,10 @@ describe("RegisterPanel", () => {
     await waitFor(() => {
       expect(signInSocial).toHaveBeenCalledWith({
         provider: "google",
-        callbackURL: "/dashboard",
+        callbackURL: "/login",
         requestSignUp: true,
-        additionalData: { role: "artist" },
+        newUserCallbackURL: "/onboarding",
       });
     });
-  });
-
-  it("mendaftarkan akun pengguna melalui Google", async () => {
-    searchParams.set("role", "user");
-    render(<RegisterPanel />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Daftar dengan Google" }));
-
-    await waitFor(() => {
-      expect(signInSocial).toHaveBeenCalledWith({
-        provider: "google",
-        callbackURL: "/",
-        requestSignUp: true,
-        additionalData: { role: "user" },
-      });
-    });
-  });
-
-  it("mengubah pilihan role melalui URL", () => {
-    render(<RegisterPanel />);
-
-    fireEvent.click(screen.getByRole("radio", { name: /Pengguna/ }));
-
-    expect(replace).toHaveBeenCalledWith("/auth/register?role=user", { scroll: false });
   });
 });

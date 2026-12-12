@@ -32,7 +32,7 @@ async function ArtistProfileData({ params }: { params: Promise<{ slug: string }>
   return (
     <ArtistProfile
       artist={artist}
-      viewer={session ? { name: session.user.name, role: session.user.role } : null}
+      viewer={session ? { name: session.user.name, role: session.user.role ?? null } : null}
     />
   );
 }

@@ -1,8 +1,7 @@
 import { z } from "zod";
 
-import { registrationRoleSchema } from "@/lib/auth/registration-role";
-
-export const userRoleSchema = registrationRoleSchema;
+export const registrationRoleSchema = z.enum(["user", "artist"]);
+export const userRoleSchema = registrationRoleSchema.nullable();
 
 export const loginSchema = z.object({
   email: z.email("Email tidak valid"),

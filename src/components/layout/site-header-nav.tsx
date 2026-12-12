@@ -47,7 +47,7 @@ export function SiteHeaderNav() {
             </>
           ) : (
             <Link
-              href="/auth/login"
+              href="/login"
               className="rounded-pill bg-inverse px-4 py-2.5 text-[15px] text-ink-inverse transition-colors hover:bg-inverse/80"
             >
               Masuk

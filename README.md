@@ -72,8 +72,9 @@ Semua perintah ada di `package.json` (`bun run <script>`). Jangan memakai `bunx`
 | `/`               | beranda (PPR, cache komponen)                                          |
 | `/explore`        | direktori + filter kategori/provinsi (PPR, paginasi server 12/halaman) |
 | `/seniman/[slug]` | profil publik + ulasan (PPR)                                           |
-| `/auth/login`     | login Google + akun demo khusus development                            |
-| `/auth/register`  | pendaftaran Google sebagai seniman atau pengguna                       |
+| `/login`          | masuk Google + akun demo khusus development                            |
+| `/register`       | pendaftaran Google (akun baru diarahkan ke `/onboarding`)              |
+| `/onboarding`     | pemilihan role setelah akun berhasil dibuat                            |
 | `/dashboard/*`    | area seniman: overview, panggung, layanan, ulasan, profiles (CSR)      |
 | `/dashboard/chat` | kotak masuk seniman (CSR, realtime lokal)                              |
 | `/pesan`          | kotak masuk pengguna + mulai chat dari profil seniman (CSR)            |
@@ -105,7 +106,7 @@ Seed idempotent membuat 14 profil seniman, 42 layanan, 28 ulasan, 4 kategori, 15
 | Artist | `seniman@arkon.local` … `seniman14@arkon.local`    | `SenimanDemo123!`   |
 | User   | `pelanggan@arkon.local` … `pelanggan5@arkon.local` | `PelangganDemo123!` |
 
-Login Google aktif di semua environment. Login email/password dan tombol akun demo hanya aktif di development (`/auth/login`: tombol pengguna biasa → pelanggan).
+Login Google aktif di semua environment. Login email/password dan tombol akun demo hanya aktif di development (`/login`: tombol pengguna biasa → pelanggan).
 
 ## Login Google
 
@@ -115,7 +116,7 @@ Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`, lalu daftarkan redirect URI O
 {BETTER_AUTH_URL}/api/auth/callback/google
 ```
 
-Contoh lokal: `http://localhost:3000/api/auth/callback/google`. Nilai `BETTER_AUTH_URL` harus sama dengan origin aplikasi yang sedang digunakan. Login Google hanya masuk ke akun yang sudah terdaftar. Akun baru dibuat melalui `/auth/register`, dengan pilihan role `artist` atau `user`; role tersebut hanya diterapkan ketika akun Google pertama kali dibuat.
+Contoh lokal: `http://localhost:3000/api/auth/callback/google`. Nilai `BETTER_AUTH_URL` harus sama dengan origin aplikasi yang sedang digunakan. Login Google hanya masuk ke akun yang sudah terdaftar. Tombol **Daftar dengan Google** membuat akun terlebih dahulu; akun baru diarahkan ke `/onboarding` untuk memilih role. Role `artist` mengarah ke `/dashboard/panggung`, sedangkan role `user` mengarah ke `/explore`. Kolom `user.role` nullable: akun yang belum memilih role diarahkan ke `/onboarding` oleh `src/proxy.ts`, termasuk saat login.
 
 ## Keputusan yang tidak bisa dilint
 

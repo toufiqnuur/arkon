@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveRegistrationRole } from "@/lib/auth/registration-role";
+import { registrationRoleSchema } from "../schema";
 
-describe("resolveRegistrationRole", () => {
-  it("mempertahankan role seniman atau pengguna yang valid", () => {
-    expect(resolveRegistrationRole("artist")).toBe("artist");
-    expect(resolveRegistrationRole("user")).toBe("user");
+describe("registrationRoleSchema", () => {
+  it("menerima role seniman atau pengguna", () => {
+    expect(registrationRoleSchema.safeParse("artist").success).toBe(true);
+    expect(registrationRoleSchema.safeParse("user").success).toBe(true);
   });
 
-  it("menggunakan role pengguna untuk nilai yang tidak valid", () => {
-    expect(resolveRegistrationRole("admin")).toBe("user");
-    expect(resolveRegistrationRole(undefined)).toBe("user");
+  it("menolak role yang tidak valid", () => {
+    expect(registrationRoleSchema.safeParse("admin").success).toBe(false);
+    expect(registrationRoleSchema.safeParse(undefined).success).toBe(false);
   });
 });

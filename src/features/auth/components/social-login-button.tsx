@@ -3,13 +3,12 @@
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
-import type { RegistrationRole } from "@/lib/auth/registration-role";
 
 interface SocialLoginButtonProps {
-  registrationRole?: RegistrationRole;
+  mode?: "login" | "register";
 }
 
-export function SocialLoginButton({ registrationRole }: SocialLoginButtonProps) {
+export function SocialLoginButton({ mode = "login" }: SocialLoginButtonProps) {
   const [isPending, setIsPending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -24,23 +23,18 @@ export function SocialLoginButton({ registrationRole }: SocialLoginButtonProps) 
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL:
-          registrationRole === "artist"
-            ? "/dashboard"
-            : registrationRole === "user"
-              ? "/"
-              : "/dashboard",
-        ...(registrationRole
+        callbackURL: "/login",
+        ...(mode === "register"
           ? {
               requestSignUp: true,
-              additionalData: { role: registrationRole },
+              newUserCallbackURL: "/onboarding",
             }
           : {}),
       });
 
       if (result.error) {
         setErrorMessage(
-          registrationRole
+          mode === "register"
             ? "Pendaftaran Google gagal. Silakan coba lagi."
             : "Login Google gagal. Silakan coba lagi.",
         );
@@ -63,7 +57,7 @@ export function SocialLoginButton({ registrationRole }: SocialLoginButtonProps) 
       >
         {isPending
           ? "Memproses..."
-          : registrationRole
+          : mode === "register"
             ? "Daftar dengan Google"
             : "Masuk dengan Google"}
       </button>

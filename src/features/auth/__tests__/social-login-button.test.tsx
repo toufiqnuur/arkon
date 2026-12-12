@@ -37,7 +37,30 @@ describe("SocialLoginButton", () => {
     await waitFor(() => {
       expect(signInSocial).toHaveBeenCalledWith({
         provider: "google",
-        callbackURL: "/dashboard",
+        callbackURL: "/login",
+      });
+    });
+  });
+
+  it("memulai pendaftaran Google dan mengarahkan akun baru ke pemilihan role", async () => {
+    signInSocial.mockResolvedValue({
+      data: {
+        redirect: true,
+        url: "https://accounts.google.com/o/oauth2/v2/auth",
+      },
+      error: null,
+    });
+
+    render(<SocialLoginButton mode="register" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Daftar dengan Google" }));
+
+    await waitFor(() => {
+      expect(signInSocial).toHaveBeenCalledWith({
+        provider: "google",
+        callbackURL: "/login",
+        requestSignUp: true,
+        newUserCallbackURL: "/onboarding",
       });
     });
   });

@@ -205,7 +205,7 @@ function ArtistCTA() {
             </p>
           </div>
           <Link
-            href="/auth/login"
+            href="/login"
             className="rounded-pill bg-inverse px-7 py-3.5 font-semibold text-ink-inverse transition hover:bg-ink"
           >
             Masuk sebagai seniman

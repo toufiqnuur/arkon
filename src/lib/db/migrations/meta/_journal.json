@@ -22,6 +22,13 @@
       "when": 1796537631405,
       "tag": "0002_greedy_champions",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797085009607,
+      "tag": "0003_illegal_prima",
+      "breakpoints": true
     }
   ]
 }

@@ -1,33 +1,39 @@
-export type AuthRole = "user" | "artist";
+export type AuthRole = "anonymous" | "unassigned" | "user" | "artist";
 
-export function getAuthRouteRedirect(pathname: string, role: AuthRole | null): string | null {
+export function getAuthRouteRedirect(pathname: string, role: AuthRole): string | null {
   const isDashboardRoute = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   const isAccountsRoute = pathname === "/accounts" || pathname.startsWith("/accounts/");
-  const isAuthRoute = pathname === "/auth" || pathname.startsWith("/auth/");
+  const isLoginRoute = pathname === "/login";
+  const isRegisterRoute = pathname === "/register";
+  const isOnboardingRoute = pathname === "/onboarding";
+  const isRoleAwareRoute =
+    isDashboardRoute || isAccountsRoute || isLoginRoute || isRegisterRoute || isOnboardingRoute;
+
+  if (!isRoleAwareRoute) {
+    return null;
+  }
+
+  if (role === "unassigned") {
+    return isOnboardingRoute ? null : "/onboarding";
+  }
+
+  if (role === "anonymous") {
+    if (isDashboardRoute || isAccountsRoute || isOnboardingRoute) {
+      return "/login";
+    }
+
+    return null;
+  }
+
+  const roleDestination = role === "artist" ? "/dashboard/panggung" : "/explore";
+
+  if (isOnboardingRoute || isLoginRoute || isRegisterRoute) {
+    return roleDestination;
+  }
 
   if (isDashboardRoute) {
-    if (role === null) {
-      return "/auth/login";
-    }
-
-    if (role !== "artist") {
-      return "/";
-    }
+    return role === "artist" ? null : "/explore";
   }
 
-  if (isAccountsRoute) {
-    if (role === null) {
-      return "/auth/login";
-    }
-
-    if (role !== "user") {
-      return "/";
-    }
-  }
-
-  if (isAuthRoute && role !== null) {
-    return role === "artist" ? "/dashboard" : "/";
-  }
-
-  return null;
+  return role === "user" ? null : roleDestination;
 }

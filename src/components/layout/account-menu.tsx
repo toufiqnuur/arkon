@@ -213,7 +213,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                 </>
               ) : (
                 <Menu.LinkItem
-                  render={<Link href="/auth/login" />}
+                  render={<Link href="/login" />}
                   className="block rounded-md border border-line-strong px-4 py-3 text-center text-base font-medium text-ink outline-none data-highlighted:border-accent"
                   closeOnClick
                 >

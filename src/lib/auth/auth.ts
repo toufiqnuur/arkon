@@ -2,13 +2,7 @@ import "server-only";
 
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { getOAuthState } from "better-auth/api";
 import { oAuthProxy } from "better-auth/plugins";
-import {
-  REGISTRATION_ROLE_CONTEXT_KEY,
-  resolveRegistrationRole,
-} from "@/lib/auth/registration-role";
-import { registrationRolePlugin } from "@/lib/auth/registration-role-plugin";
 import { env } from "@/lib/config/env";
 import { db } from "@/lib/db/client";
 
@@ -29,47 +23,24 @@ export const auth = betterAuth({
       disableImplicitSignUp: true,
     },
   },
-  plugins: [
-    registrationRolePlugin(),
-    ...(env.OAUTH_PROXY_PRODUCTION_URL
-      ? [
-          oAuthProxy({
-            productionURL: env.OAUTH_PROXY_PRODUCTION_URL,
-            secret: env.OAUTH_PROXY_SECRET,
-          }),
-        ]
-      : []),
-  ],
+  plugins: env.OAUTH_PROXY_PRODUCTION_URL
+    ? [
+        oAuthProxy({
+          productionURL: env.OAUTH_PROXY_PRODUCTION_URL,
+          secret: env.OAUTH_PROXY_SECRET,
+        }),
+      ]
+    : [],
   advanced: {
     database: {
       generateId: "uuid",
-    },
-  },
-  databaseHooks: {
-    user: {
-      create: {
-        async before(user) {
-          const oauthState = await getOAuthState().catch(() => null);
-          const role = resolveRegistrationRole(
-            oauthState?.serverContext?.[REGISTRATION_ROLE_CONTEXT_KEY],
-          );
-
-          return {
-            data: {
-              ...user,
-              role,
-            },
-          };
-        },
-      },
     },
   },
   user: {
     additionalFields: {
       role: {
         type: ["user", "artist"],
-        required: true,
-        defaultValue: "user",
+        required: false,
         input: false,
       },
     },

@@ -2,7 +2,8 @@
 
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
-import { profileUpdateSchema } from "@/features/auth/schema";
+import { redirect } from "next/navigation";
+import { profileUpdateSchema, registrationRoleSchema } from "@/features/auth/schema";
 import { auth } from "@/lib/auth/auth";
 import { getSession } from "@/lib/auth/guards";
 import { db } from "@/lib/db/client";
@@ -20,6 +21,11 @@ export type ProfileActionState =
   | { ok: true; message: string }
   | { ok: false; message: string; fields?: Record<string, string> };
 
+export type AccountRoleActionState = {
+  ok: boolean;
+  message: string;
+};
+
 function readStringField(formData: FormData, field: string) {
   const value = formData.get(field);
   return typeof value === "string" ? value : "";
@@ -28,6 +34,44 @@ function readStringField(formData: FormData, field: string) {
 export async function logoutAction() {
   await auth.api.signOut({ headers: await headers() });
   return { ok: true } as const;
+}
+
+export async function selectAccountRoleAction(
+  _previousState: AccountRoleActionState,
+  formData: FormData,
+): Promise<AccountRoleActionState> {
+  const session = await getSession();
+
+  if (!session) {
+    redirect("/login");
+  }
+
+  if (session.user.role) {
+    redirect(session.user.role === "artist" ? "/dashboard/panggung" : "/explore");
+  }
+
+  const parsedRole = registrationRoleSchema.safeParse(formData.get("role"));
+
+  if (!parsedRole.success) {
+    return {
+      ok: false,
+      message: "Pilih jenis akun yang valid.",
+    };
+  }
+
+  try {
+    await db
+      .update(userTable)
+      .set({ role: parsedRole.data })
+      .where(eq(userTable.id, session.user.id));
+  } catch {
+    return {
+      ok: false,
+      message: "Jenis akun gagal disimpan. Silakan coba lagi.",
+    };
+  }
+
+  redirect(parsedRole.data === "artist" ? "/dashboard/panggung" : "/explore");
 }
 
 export async function updateProfileAction(

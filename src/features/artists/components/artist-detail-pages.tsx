@@ -11,7 +11,7 @@ import { getInitials } from "@/lib/utils/get-initials";
 
 interface ArtistProfileProps {
   artist: ArtistProfileContract;
-  viewer: { name: string; role: "user" | "artist" } | null;
+  viewer: { name: string; role: "user" | "artist" | null } | null;
 }
 
 type ArtistService = ArtistProfileContract["services"][number];

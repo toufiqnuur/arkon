@@ -493,10 +493,13 @@ components:
                 - "null"
               format: uri
             role:
-              type: string
+              type:
+                - string
+                - "null"
               enum:
                 - user
                 - artist
+                - null
             createdAt:
               type: string
               format: date-time
@@ -1029,10 +1032,13 @@ components:
                 - "null"
               format: uri
             role:
-              type: string
+              type:
+                - string
+                - "null"
               enum:
                 - user
                 - artist
+                - null
             createdAt:
               type: string
               format: date-time

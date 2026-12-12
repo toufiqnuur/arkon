@@ -15,8 +15,14 @@ export async function GET() {
     return chatErrorResponse(401, "UNAUTHORIZED", "Silakan masuk untuk membuka pesan.");
   }
 
+  const role = session.user.role;
+
+  if (!role) {
+    return chatErrorResponse(403, "FORBIDDEN", "Pilih jenis akun sebelum membuka pesan.");
+  }
+
   try {
-    const conversations = await getChatConversations(session.user.id, session.user.role);
+    const conversations = await getChatConversations(session.user.id, role);
 
     return Response.json(
       chatConversationsResponseSchema.parse({

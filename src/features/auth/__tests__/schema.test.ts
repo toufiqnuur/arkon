@@ -40,9 +40,10 @@ describe("registerSchema", () => {
 });
 
 describe("userRoleSchema", () => {
-  it("hanya menerima role user atau artist", () => {
+  it("hanya menerima role user, artist, atau kosong", () => {
     expect(userRoleSchema.safeParse("user").success).toBe(true);
     expect(userRoleSchema.safeParse("artist").success).toBe(true);
+    expect(userRoleSchema.safeParse(null).success).toBe(true);
     expect(userRoleSchema.safeParse("admin").success).toBe(false);
   });
 });

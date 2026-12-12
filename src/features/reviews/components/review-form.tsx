@@ -28,7 +28,7 @@ export function ReviewForm({ artistPageId, artistName, viewer, hasReviewed }: Re
           ulasan per halaman.
         </p>
         <Link
-          href="/auth/login"
+          href="/login"
           className="mt-5 inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-5 text-sm font-semibold text-accent-contrast transition hover:bg-accent-hover"
         >
           Masuk untuk menulis ulasan
