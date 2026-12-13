@@ -1,10 +1,18 @@
 import "server-only";
 
+import { publishChatMessageToAbly } from "@/features/chat/lib/ably";
 import { signChatPublishPayload } from "@/features/chat/lib/realtime-token";
 import type { ChatMessage } from "@/features/chat/schema";
 
 export async function publishChatMessage(message: ChatMessage) {
   if (process.env.NODE_ENV !== "development") {
+    try {
+      await publishChatMessageToAbly(message);
+    } catch (error) {
+      // Fan-out realtime bersifat best-effort; pesan tetap tersimpan di database.
+      console.error("Publish pesan chat ke Ably gagal.", error);
+    }
+
     return;
   }
 

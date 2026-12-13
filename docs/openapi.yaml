@@ -1413,6 +1413,48 @@ components:
       required:
         - ok
         - data
+    ChatAblyTokenResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        data:
+          $ref: "#/components/schemas/ChatAblyTokenRequest"
+      required:
+        - ok
+        - data
+    ChatAblyTokenRequest:
+      type: object
+      properties:
+        keyName:
+          type: string
+          minLength: 1
+        clientId:
+          type: string
+          minLength: 1
+        nonce:
+          type: string
+          minLength: 1
+        timestamp:
+          type: integer
+          exclusiveMinimum: 0
+        mac:
+          type: string
+          minLength: 1
+        capability:
+          type: string
+          minLength: 1
+        ttl:
+          type: integer
+          exclusiveMinimum: 0
+      required:
+        - keyName
+        - nonce
+        - timestamp
+        - mac
+        - capability
   parameters: {}
 paths:
   /api/dashboard/overview:
@@ -2527,7 +2569,7 @@ paths:
     get:
       summary: Buat token realtime chat lokal
       description: Membuat token singkat untuk koneksi WebSocket realtime lokal.
-        Implementasi production akan menggunakan Ably.
+        Transport production memakai GET /api/chat/ably/token.
       tags:
         - Chat
       security:
@@ -2539,6 +2581,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ChatRealtimeTokenResponse"
+        "401":
+          description: Pengguna belum masuk.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatErrorResponse"
+  /api/chat/ably/token:
+    get:
+      summary: Buat Ably token request realtime chat
+      description: Membuat Ably TokenRequest yang ditandatangani server untuk koneksi
+        realtime chat production. clientId diisi dengan id user yang masuk dan
+        capability dibatasi pada channel percakapan.
+      tags:
+        - Chat
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Ably TokenRequest berhasil dibuat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatAblyTokenResponse"
         "401":
           description: Pengguna belum masuk.
           content:

@@ -133,6 +133,32 @@ export const chatRealtimeTokenResponseSchema = z
   })
   .meta({ id: "ChatRealtimeTokenResponse" });
 
+export const chatAblyTokenRequestSchema = z
+  .object({
+    keyName: z.string().min(1),
+    clientId: z.string().min(1).optional(),
+    nonce: z.string().min(1),
+    timestamp: z.number().int().positive(),
+    mac: z.string().min(1),
+    capability: z.string().min(1),
+    ttl: z.number().int().positive().optional(),
+  })
+  .meta({ id: "ChatAblyTokenRequest" });
+
+export const chatAblyTokenResponseSchema = z
+  .object({
+    ok: z.literal(true),
+    data: chatAblyTokenRequestSchema,
+  })
+  .meta({ id: "ChatAblyTokenResponse" });
+
+/** Payload event `message.created` pada channel Ably `chat:conversation:{id}`. */
+export const chatRealtimeChannelMessageSchema = z
+  .object({
+    message: chatMessageSchema,
+  })
+  .meta({ id: "ChatRealtimeChannelMessage" });
+
 export const chatErrorResponseSchema = z
   .object({
     ok: z.literal(false),
@@ -207,5 +233,7 @@ export type SendChatMessageInput = z.input<typeof sendChatMessageRequestSchema>;
 export type CreateChatConversationInput = z.input<typeof createChatConversationRequestSchema>;
 export type ChatRealtimeClientEvent = z.output<typeof chatRealtimeClientEventSchema>;
 export type ChatRealtimeServerEvent = z.output<typeof chatRealtimeServerEventSchema>;
+export type ChatAblyTokenRequest = z.output<typeof chatAblyTokenRequestSchema>;
+export type ChatRealtimeChannelMessage = z.output<typeof chatRealtimeChannelMessageSchema>;
 export type ChatInternalPublishEvent = z.output<typeof chatInternalPublishEventSchema>;
 export type RealtimeTokenPayload = z.output<typeof realtimeTokenPayloadSchema>;

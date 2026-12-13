@@ -6,6 +6,8 @@ import { fetchChatRealtimeToken } from "@/features/chat/client-queries";
 import type { ChatMessage } from "@/features/chat/schema";
 import { chatRealtimeServerEventSchema } from "@/features/chat/schema";
 
+import { useChatAblyRealtime } from "./use-chat-ably";
+
 export type ChatRealtimeStatus =
   | "connecting"
   | "connected"
@@ -14,13 +16,24 @@ export type ChatRealtimeStatus =
   | "unsupported";
 
 /**
- * Transport realtime lokal berbasis WebSocket.
- *
- * Koneksi dibuat satu kali per halaman dan di subscribed ulang saat percakapan
- * yang aktif berubah. Implementasi production akan memakai Ably dengan kontrak
- * event yang sama.
+ * Transport realtime chat: WebSocket lokal saat development, Ably saat production.
+ * Keduanya memakai kontrak event Zod yang sama, sehingga UI tidak berubah.
  */
 export function useChatRealtime(
+  conversationId: string | null,
+  onMessage: (message: ChatMessage) => void,
+) {
+  const localStatus = useLocalWebSocketRealtime(conversationId, onMessage);
+  const ablyStatus = useChatAblyRealtime(conversationId, onMessage);
+
+  return process.env.NODE_ENV === "development" ? localStatus : ablyStatus;
+}
+
+/**
+ * Transport realtime lokal berbasis WebSocket, khusus development tanpa
+ * dependensi eksternal. Production memakai Ably lewat useChatAblyRealtime.
+ */
+function useLocalWebSocketRealtime(
   conversationId: string | null,
   onMessage: (message: ChatMessage) => void,
 ) {

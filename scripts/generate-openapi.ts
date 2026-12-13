@@ -17,6 +17,7 @@ import {
   dashboardProfileResponseSchema,
 } from "../src/features/auth/schema";
 import {
+  chatAblyTokenResponseSchema,
   chatConversationIdParamSchema,
   chatConversationResponseSchema,
   chatConversationsResponseSchema,
@@ -1354,7 +1355,7 @@ registry.registerPath({
   path: "/api/chat/token",
   summary: "Buat token realtime chat lokal",
   description:
-    "Membuat token singkat untuk koneksi WebSocket realtime lokal. Implementasi production akan menggunakan Ably.",
+    "Membuat token singkat untuk koneksi WebSocket realtime lokal. Transport production memakai GET /api/chat/ably/token.",
   tags: ["Chat"],
   security: [{ sessionCookie: [] }],
   responses: {
@@ -1363,6 +1364,34 @@ registry.registerPath({
       content: {
         "application/json": {
           schema: chatRealtimeTokenResponseSchema,
+        },
+      },
+    },
+    401: {
+      description: "Pengguna belum masuk.",
+      content: {
+        "application/json": {
+          schema: chatErrorResponseSchema,
+        },
+      },
+    },
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/api/chat/ably/token",
+  summary: "Buat Ably token request realtime chat",
+  description:
+    "Membuat Ably TokenRequest yang ditandatangani server untuk koneksi realtime chat production. clientId diisi dengan id user yang masuk dan capability dibatasi pada channel percakapan.",
+  tags: ["Chat"],
+  security: [{ sessionCookie: [] }],
+  responses: {
+    200: {
+      description: "Ably TokenRequest berhasil dibuat.",
+      content: {
+        "application/json": {
+          schema: chatAblyTokenResponseSchema,
         },
       },
     },

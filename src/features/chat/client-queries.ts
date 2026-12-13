@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import type {
+  ChatAblyTokenRequest,
   ChatConversation,
   ChatConversationsData,
   ChatMessage,
@@ -9,6 +10,7 @@ import type {
   SendChatMessageInput,
 } from "@/features/chat/schema";
 import {
+  chatAblyTokenResponseSchema,
   chatConversationResponseSchema,
   chatConversationsResponseSchema,
   chatErrorResponseSchema,
@@ -108,6 +110,12 @@ export async function fetchChatRealtimeToken() {
   const payload = await requestJson("/api/chat/token");
 
   return chatRealtimeTokenResponseSchema.parse(payload).data;
+}
+
+export async function fetchChatAblyTokenRequest(): Promise<ChatAblyTokenRequest> {
+  const payload = await requestJson("/api/chat/ably/token");
+
+  return chatAblyTokenResponseSchema.parse(payload).data;
 }
 
 export const chatConversationsQueryOptions = queryOptions({

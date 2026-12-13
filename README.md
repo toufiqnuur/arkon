@@ -85,17 +85,24 @@ Struktur: `src/app` (routing), `src/features/<domain>` (domain: `schema.ts` Zod,
 
 Domain database: `categories`, `artist_pages` (+`artist_gallery`, `artist_links`), `services` (+`service_images`), `reviews`, `conversations` (+`messages`). Status layanan `draft | active`; arsip ditandai `archived_at` tanpa menghapus data.
 
-## Chat dan realtime lokal
+## Chat dan realtime
 
-Data chat disimpan di tabel `conversations` dan `messages`. Semua mutasi lewat Route Handler di `src/app/api/conversations`: validasi Zod, cek akses peserta, commit ke database, lalu publish event realtime.
+Data chat disimpan di tabel `conversations` dan `messages`. Semua mutasi lewat Route Handler di `src/app/api/conversations`: validasi Zod, cek akses peserta, commit ke database, lalu publish event realtime (best-effort; database tetap sumber kebenaran).
 
-Realtime development memakai WebSocket custom (`server.ts`) dan hanya aktif lewat `bun run dev`:
+Transport dipilih otomatis berdasarkan `NODE_ENV` dengan kontrak event Zod yang sama (`src/features/chat/schema.ts`):
+
+**Development** — WebSocket custom (`server.ts`), hanya aktif lewat `bun run dev`:
 
 - Endpoint: `ws://localhost:3000/api/chat/ws`.
 - Token akses singkat dibuat oleh `GET /api/chat/token` dan diverifikasi ulang tiap subscription.
-- Event mengikuti kontrak Zod di `src/features/chat/schema.ts`, sehingga transport production tinggal ditukar ke Ably tanpa mengubah UI.
 
-Realtime production belum diaktifkan; `bun run dev:next` hanya menjalankan Next.js tanpa WebSocket.
+**Production** — Ably (`ably` SDK), diaktifkan lewat env `ABLY_API_KEY`:
+
+- Server publish ke channel `chat:conversation:{conversationId}`, event `message.created` (`src/features/chat/lib/ably.ts`).
+- Client subscribe dengan token auth: `GET /api/chat/ably/token` membuat Ably TokenRequest (clientId = id user, capability hanya subscribe/presence pada `chat:conversation:*`).
+- Koneksi dan renew token dikelola hook `useChatAblyRealtime`; `bun run dev:next` tanpa Ably tetap bisa dipakai, hanya tanpa realtime.
+
+## Akun demo
 
 ## Akun demo
 
