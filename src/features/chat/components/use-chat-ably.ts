@@ -1,6 +1,11 @@
 "use client";
 
-import { type ConnectionStateChange, type InboundMessage, Realtime } from "ably";
+import {
+  type ConnectionStateChange,
+  createClient,
+  type InboundMessage,
+  type PubSubClient,
+} from "@ably/pubsub-device";
 import { useEffect, useRef, useState } from "react";
 
 import { fetchChatAblyTokenRequest } from "@/features/chat/client-queries";
@@ -22,7 +27,7 @@ export function useChatAblyRealtime(
   onMessage: (message: ChatMessage) => void,
 ) {
   const [status, setStatus] = useState<ChatRealtimeStatus>("connecting");
-  const clientRef = useRef<Realtime | null>(null);
+  const clientRef = useRef<PubSubClient | null>(null);
   const onMessageRef = useRef(onMessage);
 
   useEffect(() => {
@@ -35,7 +40,7 @@ export function useChatAblyRealtime(
       return;
     }
 
-    const client = new Realtime({
+    const client = createClient({
       authCallback: async (_tokenParams, callback) => {
         try {
           callback(null, await fetchChatAblyTokenRequest());

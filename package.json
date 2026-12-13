@@ -23,6 +23,8 @@
     "wilayah:sync": "bun scripts/sync-wilayah-data.ts"
   },
   "dependencies": {
+    "@ably/pubsub-device": "^3.4.0",
+    "@ably/pubsub-server": "^3.4.0",
     "@aws-sdk/client-s3": "^3.1185.0",
     "@aws-sdk/s3-request-presigner": "^3.1185.0",
     "@base-ui/react": "^1.9.0",
@@ -31,7 +33,6 @@
     "@neon/env": "^2.1.23",
     "@neondatabase/serverless": "^1.2.2",
     "@tanstack/react-query": "^5.108.4",
-    "ably": "^2.30.0",
     "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "drizzle-zod": "^0.8.3",

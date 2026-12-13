@@ -96,7 +96,7 @@ Transport dipilih otomatis berdasarkan `NODE_ENV` dengan kontrak event Zod yang 
 - Endpoint: `ws://localhost:3000/api/chat/ws`.
 - Token akses singkat dibuat oleh `GET /api/chat/token` dan diverifikasi ulang tiap subscription.
 
-**Production** — Ably (`ably` SDK), diaktifkan lewat env `ABLY_API_KEY`:
+**Production** — Ably (`@ably/pubsub-server` di server, `@ably/pubsub-device` di browser; wajib untuk akun berharga MAU), diaktifkan lewat env `ABLY_API_KEY`:
 
 - Server publish ke channel `chat:conversation:{conversationId}`, event `message.created` (`src/features/chat/lib/ably.ts`).
 - Client subscribe dengan token auth: `GET /api/chat/ably/token` membuat Ably TokenRequest (clientId = id user, capability hanya subscribe/presence pada `chat:conversation:*`).

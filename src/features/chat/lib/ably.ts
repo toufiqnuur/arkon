@@ -1,4 +1,4 @@
-import Ably from "ably";
+import { createHttpClient, type PubSubHttpClient, type TokenParams } from "@ably/pubsub-server";
 
 import {
   CHAT_MESSAGE_EVENT_NAME,
@@ -15,9 +15,9 @@ const CHAT_TOKEN_TTL_MS = 60 * 60 * 1000;
  */
 const CHAT_CLIENT_CAPABILITY = {
   "chat:conversation:*": ["subscribe", "presence"],
-} satisfies Ably.TokenParams["capability"];
+} satisfies TokenParams["capability"];
 
-let restClient: Ably.Rest | null = null;
+let httpClient: PubSubHttpClient | null = null;
 
 function getAblyApiKey() {
   const key = process.env.ABLY_API_KEY;
@@ -29,14 +29,14 @@ function getAblyApiKey() {
   return key;
 }
 
-function getAblyRestClient() {
-  restClient ??= new Ably.Rest({ key: getAblyApiKey() });
+function getAblyHttpClient() {
+  httpClient ??= createHttpClient({ key: getAblyApiKey() });
 
-  return restClient;
+  return httpClient;
 }
 
 export async function createChatAblyTokenRequest(clientId: string) {
-  return getAblyRestClient().auth.createTokenRequest({
+  return getAblyHttpClient().auth.createTokenRequest({
     clientId,
     capability: CHAT_CLIENT_CAPABILITY,
     ttl: CHAT_TOKEN_TTL_MS,
@@ -44,7 +44,7 @@ export async function createChatAblyTokenRequest(clientId: string) {
 }
 
 export async function publishChatMessageToAbly(message: ChatMessage) {
-  const channel = getAblyRestClient().channels.get(
+  const channel = getAblyHttpClient().channels.get(
     chatConversationChannelName(message.conversationId),
   );
 
