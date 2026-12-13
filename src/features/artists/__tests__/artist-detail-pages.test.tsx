@@ -19,7 +19,7 @@ vi.mock("@/features/reviews/components/review-reply-form", () => ({
   ReviewReplyForm: () => <div>Form balasan</div>,
 }));
 
-const { ArtistProfile } = await import("../components/artist-detail-pages");
+const { ArtistProfile } = await import("../pages/artist-detail-pages");
 
 const artistId = "10000000-0000-4000-8000-000000000002";
 const categoryId = "10000000-0000-4000-8000-000000000001";

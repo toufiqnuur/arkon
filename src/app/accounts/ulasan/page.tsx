@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { AccountReviews } from "@/features/reviews/components/account-reviews-pages";
+import { AccountReviews } from "@/features/reviews";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { QueryProvider } from "@/components/providers/query-provider";
-import { ChatWorkspace } from "@/features/chat/components/chat-workspace-pages";
+import { ChatWorkspace } from "@/features/chat";
 import { createChatConversationRequestSchema } from "@/features/chat/schema";
 import { requireSession } from "@/lib/auth/guards";
 

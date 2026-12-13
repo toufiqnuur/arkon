@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { AccountProfile } from "@/features/auth/components/account-profile-pages";
+import { AccountProfile } from "@/features/auth";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

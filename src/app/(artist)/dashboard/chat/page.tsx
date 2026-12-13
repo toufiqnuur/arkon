@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { ChatWorkspace } from "@/features/chat/components/chat-workspace-pages";
+import { ChatWorkspace } from "@/features/chat";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

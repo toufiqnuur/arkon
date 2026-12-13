@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { LoginPanel } from "@/features/auth/components/login-pages";
+import { LoginPanel } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Masuk",

@@ -13,7 +13,7 @@ vi.mock("@/lib/auth/auth-client", () => ({
   },
 }));
 
-const { RegisterPanel } = await import("../components/register-pages");
+const { RegisterPanel } = await import("../pages/register-pages");
 
 beforeEach(() => {
   signInSocial.mockResolvedValue({

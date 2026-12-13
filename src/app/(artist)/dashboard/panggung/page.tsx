@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { DashboardPanggung } from "@/features/artists/components/dashboard-panggung-pages";
+import { DashboardPanggung } from "@/features/artists";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

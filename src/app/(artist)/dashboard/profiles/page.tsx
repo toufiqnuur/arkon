@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { DashboardProfile } from "@/features/auth/components/dashboard-profile-pages";
+import { DashboardProfile } from "@/features/auth";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

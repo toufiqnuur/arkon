@@ -46,7 +46,7 @@ const RAW_PALETTE_PATTERN =
   /\b(?:bg|text|border|ring|fill|stroke|from|via|to|divide|outline|decoration|placeholder|shadow)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?\b/;
 
 const FEATURE_COMPONENT_IMPORT_PATTERN =
-  /from\s+["'](@\/features\/[^"']+\/components\/[^/"']+)["']/g;
+  /from\s+["'](@\/features\/[^"']+\/(?:components|pages)\/[^/"']+)["']/g;
 
 const PUBLIC_API_ROUTES = new Set(["src/app/api/auth/[...all]/route.ts"]);
 
@@ -301,8 +301,14 @@ export async function runProjectRuleChecks(root: string): Promise<RuleViolation[
       );
     }
 
-    if (file.startsWith("src/features/") && /^src\/features\/.*\/index\.tsx?$/.test(file)) {
-      report("no-feature-barrel", file, "Barrel file tidak boleh ada di src/features.");
+    // Barrel hanya boleh di root feature (src/features/<feature>/index.ts) sebagai
+    // public API; barrel nested seperti components/index.ts tetap terlarang.
+    if (
+      file.startsWith("src/features/") &&
+      /\/index\.tsx?$/.test(file) &&
+      !/^src\/features\/[^/]+\/index\.tsx?$/.test(file)
+    ) {
+      report("no-feature-barrel", file, "Barrel hanya boleh di root feature, bukan di sub-folder.");
     }
 
     if (isSchemaFile(file) && /passwordHash|internalNotes/.test(content)) {

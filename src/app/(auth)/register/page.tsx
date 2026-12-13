@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { RegisterPanel } from "@/features/auth/components/register-pages";
+import { RegisterPanel } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Daftar",

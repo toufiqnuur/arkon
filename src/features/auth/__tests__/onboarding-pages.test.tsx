@@ -9,7 +9,7 @@ vi.mock("@/features/auth/actions", () => ({
   selectAccountRoleAction,
 }));
 
-const { OnboardingPanel } = await import("../components/onboarding-pages");
+const { OnboardingPanel } = await import("../pages/onboarding-pages");
 
 beforeEach(() => {
   selectAccountRoleAction.mockResolvedValue({

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { DashboardReviews } from "@/features/reviews/components/dashboard-reviews-pages";
+import { DashboardReviews } from "@/features/reviews";
 import { requireRole } from "@/lib/auth/guards";
 
 export const instant = false;

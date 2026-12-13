@@ -3,7 +3,7 @@ import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { ArtistProfile } from "@/features/artists/components/artist-detail-pages";
+import { ArtistProfile } from "@/features/artists";
 import { getArtistProfile } from "@/features/artists/queries";
 import { getSession } from "@/lib/auth/guards";
 

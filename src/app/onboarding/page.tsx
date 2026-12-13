@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { OnboardingPanel } from "@/features/auth/components/onboarding-pages";
+import { OnboardingPanel } from "@/features/auth";
 import { requireSession } from "@/lib/auth/guards";
 
 export const metadata: Metadata = {

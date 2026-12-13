@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 
-import { ExploreDirectory } from "@/features/artists/components/explore-pages";
+import { ExploreDirectory } from "@/features/artists";
 import { getArtistCategories, getExploreArtists } from "@/features/artists/queries";
 import { parseArtistExploreFilters } from "@/features/artists/schema";
 
