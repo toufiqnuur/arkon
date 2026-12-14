@@ -113,6 +113,22 @@ function hasForbiddenComment(content: string) {
   return false;
 }
 
+async function listEmptyDirs(root: string, dir = "src"): Promise<string[]> {
+  const absoluteDir = path.join(root, dir);
+  const entries = await readdir(absoluteDir, { withFileTypes: true }).catch(() => []);
+
+  if (entries.length === 0) return [dir];
+
+  const emptyDirs: string[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    emptyDirs.push(...(await listEmptyDirs(root, path.join(dir, entry.name))));
+  }
+
+  return emptyDirs;
+}
+
 function isSchemaFile(file: string) {
   return /(^|\/)[a-z0-9-]*schema\.ts$/.test(file);
 }
@@ -139,6 +155,14 @@ export async function runProjectRuleChecks(root: string): Promise<RuleViolation[
   const report = (rule: string, file: string, message: string) => {
     violations.push({ rule, file, message });
   };
+
+  for (const dir of await listEmptyDirs(root)) {
+    report(
+      "no-empty-directory",
+      dir,
+      "Folder kosong dilarang; buat folder hanya saat berisi file.",
+    );
+  }
 
   const packageJson = JSON.parse(
     await readFile(path.join(root, "package.json"), "utf8").catch(() => "{}"),

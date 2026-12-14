@@ -37,6 +37,8 @@ describe("detektor aturan (fixture)", () => {
       await mkdir(path.dirname(absolutePath), { recursive: true });
       await writeFile(absolutePath, content);
     }
+
+    await mkdir(path.join(fixtureRoot, "src/features/kosong"), { recursive: true });
   });
 
   afterAll(async () => {
@@ -55,6 +57,7 @@ describe("detektor aturan (fixture)", () => {
       "no-experimental-ppr",
       "no-raw-palette-classes",
       "no-code-comments",
+      "no-empty-directory",
       "no-enum",
       "query-key-must-be-array",
       "no-custom-websocket",
