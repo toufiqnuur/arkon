@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   chatConversationsQueryKey,
@@ -17,10 +17,18 @@ import { useChatRealtime } from "../hooks/use-chat-realtime";
 import { type ChatConversationFilter, ChatConversationList } from "./chat-conversation-list";
 import { ChatThread } from "./chat-thread";
 
+const DESKTOP_MEDIA_QUERY = "(min-width: 721px)";
+
+function subscribeToDesktopMedia(callback: () => void) {
+  const mediaQueryList = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mediaQueryList.addEventListener("change", callback);
+  return () => mediaQueryList.removeEventListener("change", callback);
+}
+
 function ChatWorkspaceSkeleton() {
   return (
     <div
-      className="grid min-h-[560px] overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-[340px_minmax(0,1fr)]"
+      className="grid min-h-140 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-[340px_minmax(0,1fr)]"
       role="status"
       aria-label="Memuat percakapan"
     >
@@ -68,7 +76,15 @@ export function ChatWorkspace({
   const initialConversationCreatedRef = useRef(false);
 
   const conversationsQuery = useQuery(chatConversationsQueryOptions);
-  const conversations = conversationsQuery.data?.conversations ?? [];
+  const conversations = useMemo(
+    () => conversationsQuery.data?.conversations ?? [],
+    [conversationsQuery.data],
+  );
+  const isDesktop = useSyncExternalStore(
+    subscribeToDesktopMedia,
+    () => window.matchMedia(DESKTOP_MEDIA_QUERY).matches,
+    () => false,
+  );
   const messagesQuery = useQuery({
     ...chatMessagesQueryOptions(selectedConversationId ?? ""),
     enabled: selectedConversationId !== null,
@@ -141,17 +157,13 @@ export function ChatWorkspace({
 
   const realtimeStatus = useChatRealtime(selectedConversationId, handleRealtimeMessage);
 
-  useEffect(() => {
-    if (
-      conversations.length === 0 ||
-      selectedConversationId !== null ||
-      !window.matchMedia("(min-width: 721px)").matches
-    ) {
-      return;
-    }
+  const [autoSelectedConversationId, setAutoSelectedConversationId] = useState<string | null>(null);
+  const firstConversationId = conversations[0]?.id ?? null;
 
-    setSelectedConversationId(conversations[0]?.id ?? null);
-  }, [conversations, selectedConversationId]);
+  if (autoSelectedConversationId !== firstConversationId) {
+    setAutoSelectedConversationId(firstConversationId);
+    setSelectedConversationId((current) => current ?? (isDesktop ? firstConversationId : null));
+  }
 
   useEffect(() => {
     if (!initialArtistSlug || initialConversationCreatedRef.current) {
