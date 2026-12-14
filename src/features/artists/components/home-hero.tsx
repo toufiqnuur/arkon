@@ -34,11 +34,11 @@ function HeroTile({
       </span>
       <span
         aria-hidden="true"
-        className="absolute right-[-14%] bottom-[-30%] aspect-square w-[70%] rounded-full border-[14px] border-surface/20"
+        className="absolute right-[-14%] bottom-[-30%] aspect-square w-[70%] rounded-full border-14 border-surface/20"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-[14px] border-surface/20"
+        className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-14 border-surface/20"
       />
 
       {label ? (
@@ -70,7 +70,7 @@ export async function HomeHeroCollage() {
         region={first.region}
         city={first.city}
         artTone={getArtToneClass(first.slug)}
-        className="row-span-2 min-h-[300px] rounded-tl-[999px] rounded-tr-[999px] rounded-b-[28px]"
+        className="row-span-2 min-h-75 rounded-tl-pill rounded-tr-pill rounded-b-xl"
         monogramClassName="text-6xl"
       />
       <HeroTile
@@ -78,7 +78,7 @@ export async function HomeHeroCollage() {
         region={second.region}
         city={second.city}
         artTone={getArtToneClass(second.slug)}
-        className="min-h-[170px] rounded-[28px] rounded-bl-[120px]"
+        className="min-h-42.5 rounded-xl rounded-bl-[120px]"
         monogramClassName="text-5xl"
       />
       <HeroTile
@@ -86,7 +86,7 @@ export async function HomeHeroCollage() {
         region={third.region}
         city={third.city}
         artTone={getArtToneClass(third.slug)}
-        className="min-h-[170px] rounded-[28px] rounded-tl-[120px]"
+        className="min-h-42.5 rounded-xl rounded-tl-[120px]"
         monogramClassName="text-5xl"
       />
     </div>
@@ -103,7 +103,7 @@ export async function HomeCategoryHint() {
   }
 
   return (
-    <p className="mt-3.5 font-mono text-xs tracking-[0.05em] text-ink-inverse-muted">
+    <p className="mt-3.5 font-mono text-xs tracking-wider text-ink-inverse-muted">
       Coba cari: {labels.join(", ")}
     </p>
   );
@@ -112,9 +112,9 @@ export async function HomeCategoryHint() {
 export function HomeHeroCollageSkeleton() {
   return (
     <div className="grid grid-cols-2 gap-3.5" aria-hidden="true">
-      <div className="row-span-2 min-h-[300px] animate-pulse rounded-tl-[999px] rounded-tr-[999px] rounded-b-[28px] bg-track" />
-      <div className="min-h-[170px] animate-pulse rounded-[28px] rounded-bl-[120px] bg-track" />
-      <div className="min-h-[170px] animate-pulse rounded-[28px] rounded-tl-[120px] bg-track" />
+      <div className="row-span-2 min-h-75 animate-pulse rounded-tl-pill rounded-tr-pill rounded-b-xl bg-track" />
+      <div className="min-h-42.5 animate-pulse rounded-xl rounded-tl-[120px] bg-track" />
+      <div className="min-h-42.5 animate-pulse rounded-xl rounded-bl-[120px] bg-track" />
     </div>
   );
 }

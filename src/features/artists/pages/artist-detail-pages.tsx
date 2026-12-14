@@ -91,11 +91,11 @@ function ArtistBanner({ artist }: { artist: ArtistProfileContract }) {
       </span>
       <span
         aria-hidden="true"
-        className="absolute right-[-14%] bottom-[-30%] aspect-square w-[70%] rounded-full border-[14px] border-surface/20"
+        className="absolute right-[-14%] bottom-[-30%] aspect-square w-[70%] rounded-full border-14 border-surface/20"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-[14px] border-surface/20"
+        className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-14 border-surface/20"
       />
     </div>
   );
@@ -163,7 +163,7 @@ function ProfileHeader({ artist }: { artist: ArtistProfileContract }) {
       </h1>
 
       {lead ? (
-        <div className="mt-4 max-w-[620px] text-[18px] leading-8 text-ink-muted">
+        <div className="mt-4 max-w-155 text-[18px] leading-8 text-ink-muted">
           <p>{lead}</p>
           {hasAdditionalAbout ? <p className="mt-2 text-[15px]">{artist.about}</p> : null}
         </div>
@@ -178,7 +178,7 @@ function ServiceCard({ service }: { service: ArtistService }) {
 
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-surface">
-      <div className="relative aspect-[16/7] overflow-hidden bg-track">
+      <div className="relative aspect-16/7 overflow-hidden bg-track">
         {firstImage ? (
           <StorageImage
             src={firstImage.imageUrl}
@@ -198,11 +198,11 @@ function ServiceCard({ service }: { service: ArtistService }) {
             </span>
             <span
               aria-hidden="true"
-              className="absolute -right-[12%] -bottom-[40%] aspect-square w-[70%] rounded-full border-[14px] border-surface/20"
+              className="absolute right-[-12%] bottom-[-40%] aspect-square w-[70%] rounded-full border-14 border-surface/20"
             />
             <span
               aria-hidden="true"
-              className="absolute -top-[12%] -left-[8%] aspect-square w-[36%] rounded-full border-[14px] border-surface/20"
+              className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-14 border-surface/20"
             />
           </div>
         )}
@@ -245,14 +245,14 @@ function ReviewSummary({
 
   return (
     <div className="mb-5 grid items-center gap-8 rounded-xl border border-line bg-surface p-6 sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-7">
-      <div className="min-w-[150px]">
+      <div className="min-w-37.5">
         <p className="font-serif text-[64px] leading-none font-medium text-ink">
           {formatRating(averageRating)}
         </p>
         <div className="mt-2">
           <StarRating rating={Math.round(averageRating)} />
         </div>
-        <p className="mt-2 font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase">
+        <p className="mt-2 font-mono text-xs tracking-wider text-ink-subtle uppercase">
           {reviews.length} ulasan
         </p>
       </div>
@@ -291,7 +291,7 @@ function ReviewCard({
   const showArtistLabel = review.reviewerRole === "artist" && !review.reviewerIsOwner;
 
   return (
-    <article className="rounded-lg border border-line bg-surface p-5 sm:p-[22px]">
+    <article className="rounded-lg border border-line bg-surface p-5 sm:p-5.5">
       <div className="flex flex-wrap items-center gap-3">
         <span
           aria-hidden="true"
@@ -311,7 +311,7 @@ function ReviewCard({
           </div>
           <time
             dateTime={review.createdAt}
-            className="mt-0.5 block font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase"
+            className="mt-0.5 block font-mono text-xs tracking-wider text-ink-subtle uppercase"
           >
             {formatDate(review.createdAt)}
           </time>
@@ -331,7 +331,7 @@ function ReviewCard({
       {review.reply ? (
         <div className="mt-4 rounded-[18px] bg-canvas p-4 sm:ml-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs tracking-[0.05em] text-ink uppercase">
+            <span className="font-mono text-xs tracking-wider text-ink uppercase">
               Balasan pemilik
             </span>
             <span className="rounded-pill bg-accent px-2.5 py-1 font-mono text-[10px] text-accent-contrast">
@@ -367,7 +367,7 @@ function ContactAside({
     : null;
 
   return (
-    <aside className="rounded-xl bg-inverse p-7 text-ink-inverse min-[860px]:sticky min-[860px]:top-6 min-[860px]:mt-[72px]">
+    <aside className="rounded-xl bg-inverse p-7 text-ink-inverse min-[860px]:sticky min-[860px]:top-6 min-[860px]:mt-18">
       <h2 className="font-serif text-[22px] font-medium">
         Tertarik mengundang {artist.displayName}?
       </h2>
@@ -401,7 +401,7 @@ function ContactAside({
 
       {artist.links.length > 0 ? (
         <>
-          <p className="mt-6 mb-2 font-mono text-xs tracking-[0.05em] text-ink-inverse-muted uppercase">
+          <p className="mt-6 mb-2 font-mono text-xs tracking-wider text-ink-inverse-muted uppercase">
             Kontak & media sosial
           </p>
           <div className="grid gap-2">

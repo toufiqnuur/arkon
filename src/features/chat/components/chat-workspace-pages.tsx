@@ -236,7 +236,7 @@ export function ChatWorkspace({
         </p>
       ) : null}
 
-      <div className="grid min-h-[560px] overflow-hidden rounded-2xl border border-line bg-surface lg:h-[680px] lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid min-h-140 overflow-hidden rounded-2xl border border-line bg-surface lg:h-170 lg:grid-cols-[340px_minmax(0,1fr)]">
         <ChatConversationList
           conversations={conversations}
           selectedConversationId={selectedConversationId}

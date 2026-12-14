@@ -81,7 +81,7 @@ function FilterSelect({
 
       <Select.Portal>
         <Select.Positioner sideOffset={6} align="start" className="z-50 outline-none">
-          <Select.Popup className="max-h-72 min-w-[var(--anchor-width)] overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-float outline-none">
+          <Select.Popup className="max-h-72 min-w-(--anchor-width) overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-float outline-none">
             <Select.List className="max-h-72 overflow-y-auto">
               <Select.Item value={null} className={itemClassName}>
                 {allLabel}

@@ -87,7 +87,7 @@ async function ArtistDirectoryContent() {
             <Link
               key={category.id}
               href={`/explore?kategori=${encodeURIComponent(category.slug)}`}
-              className={`flex min-h-[140px] flex-col justify-end rounded-xl p-[22px] text-ink-inverse transition duration-300 hover:-translate-y-1 hover:shadow-raise ${getArtToneClassByIndex(index)}`}
+              className={`flex min-h-35 flex-col justify-end rounded-xl p-5.5 text-ink-inverse transition duration-300 hover:-translate-y-1 hover:shadow-raise ${getArtToneClassByIndex(index)}`}
             >
               <h3 className="font-serif text-[22px] font-medium">{category.name}</h3>
               <span className="mt-1 text-[13px] opacity-90">{category.artistCount} seniman</span>
@@ -102,7 +102,7 @@ async function ArtistDirectoryContent() {
         <div className="mt-6 mb-8 flex flex-wrap gap-2">
           <Link
             href="/explore"
-            className="min-h-11 rounded-pill border border-line-strong bg-inverse px-[18px] py-2.5 text-[13px] font-medium text-ink-inverse"
+            className="min-h-11 rounded-pill border border-line-strong bg-inverse px-4.5 py-2.5 text-[13px] font-medium text-ink-inverse"
           >
             Semua provinsi
           </Link>
@@ -110,7 +110,7 @@ async function ArtistDirectoryContent() {
             <Link
               key={province}
               href={`/explore?provinsi=${encodeURIComponent(province)}`}
-              className="min-h-11 rounded-pill border border-line-strong bg-surface px-[18px] py-2.5 text-[13px] font-medium text-ink transition hover:border-accent"
+              className="min-h-11 rounded-pill border border-line-strong bg-surface px-4.5 py-2.5 text-[13px] font-medium text-ink transition hover:border-accent"
             >
               {province}
             </Link>
@@ -152,7 +152,7 @@ function ArtistDirectorySkeleton() {
         <div className="h-8 w-64 animate-pulse rounded bg-line" />
         <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4">
           {["satu", "dua", "tiga", "empat"].map((key) => (
-            <div key={key} className="h-[140px] animate-pulse rounded-xl bg-track" />
+            <div key={key} className="h-35 animate-pulse rounded-xl bg-track" />
           ))}
         </div>
       </section>

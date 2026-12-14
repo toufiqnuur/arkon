@@ -303,7 +303,7 @@ export function ArtistPageForm({
             </div>
 
             <div className="rounded-lg border border-line p-4">
-              <div className="relative aspect-[3/1] overflow-hidden rounded-lg bg-track">
+              <div className="relative aspect-3/1 overflow-hidden rounded-lg bg-track">
                 {bannerDisplayUrl ? (
                   <StorageImage
                     src={bannerDisplayUrl}

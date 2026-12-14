@@ -84,7 +84,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
               viewBox="0 0 22 22"
               fill="none"
               aria-hidden="true"
-              className="group-data-[popup-open]:hidden"
+              className="group-data-popup-open:hidden"
             >
               <path
                 d="M3 6h16M3 11h16M3 16h16"
@@ -99,7 +99,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
               viewBox="0 0 22 22"
               fill="none"
               aria-hidden="true"
-              className="hidden group-data-[popup-open]:block"
+              className="hidden group-data-popup-open:block"
             >
               <path
                 d="M5 5l12 12M17 5L5 17"
@@ -132,7 +132,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                   </Avatar.Root>
                   <div className="min-w-0">
                     <p className="truncate font-serif text-[17px] font-semibold text-ink">{name}</p>
-                    <p className="font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase">
+                    <p className="font-mono text-xs tracking-wider text-ink-subtle uppercase">
                       {session.user.role === "artist" ? "Seniman" : "Pengunjung"}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-ink-muted">{session.user.email}</p>

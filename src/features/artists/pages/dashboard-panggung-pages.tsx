@@ -46,7 +46,7 @@ function ArtistPageView({ page, onEdit }: ArtistPageViewProps) {
   return (
     <section className="overflow-hidden rounded-xl border border-line bg-field">
       {page.bannerUrl ? (
-        <div className="relative aspect-[3/1] bg-track">
+        <div className="relative aspect-3/1 bg-track">
           <StorageImage
             src={page.bannerUrl}
             alt={`Banner ${page.displayName}`}

@@ -18,9 +18,7 @@ export function SiteFooter() {
 
           {footerLinkGroups.map(({ title, links }) => (
             <div key={title}>
-              <p className="font-mono text-xs tracking-[0.05em] text-highlight uppercase">
-                {title}
-              </p>
+              <p className="font-mono text-xs tracking-wider text-highlight uppercase">{title}</p>
               <div className="mt-3 space-y-2">
                 {links.map((link) => {
                   const Component = link.external ? "a" : Link;

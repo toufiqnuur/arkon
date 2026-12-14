@@ -41,7 +41,7 @@ export function ReviewReplyForm({ reviewId, existingReply }: ReviewReplyFormProp
         <input type="hidden" name="reviewId" value={reviewId} />
 
         <label
-          className="font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase"
+          className="font-mono text-xs tracking-wider text-ink-subtle uppercase"
           htmlFor={`reply-${reviewId}`}
         >
           Balasan Anda

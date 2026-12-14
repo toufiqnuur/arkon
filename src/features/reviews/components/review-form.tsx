@@ -60,7 +60,7 @@ export function ReviewForm({ artistPageId, artistName, viewer, hasReviewed }: Re
       <input type="hidden" name="artistPageId" value={artistPageId} />
 
       <fieldset className="mt-5">
-        <legend className="font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase">
+        <legend className="font-mono text-xs tracking-wider text-ink-subtle uppercase">
           Penilaian Anda
         </legend>
         <div className="mt-2 flex gap-1.5">
@@ -95,7 +95,7 @@ export function ReviewForm({ artistPageId, artistName, viewer, hasReviewed }: Re
       </fieldset>
 
       <label
-        className="mt-5 block font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase"
+        className="mt-5 block font-mono text-xs tracking-wider text-ink-subtle uppercase"
         htmlFor="review-comment"
       >
         Ulasan

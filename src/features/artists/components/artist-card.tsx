@@ -21,17 +21,17 @@ export function ArtistCard({ artist }: ArtistCardProps) {
       href={`/artist/${artist.slug}`}
       className="group block overflow-hidden rounded-lg border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-raise"
     >
-      <div className={`relative aspect-[4/3] overflow-hidden ${artTone}`}>
+      <div className={`relative aspect-4/3 overflow-hidden ${artTone}`}>
         <span className="absolute inset-0 flex items-center justify-center font-serif text-6xl text-surface/90 transition-transform duration-500 group-hover:scale-[1.02]">
           {getInitials(artist.displayName)}
         </span>
         <span
           aria-hidden="true"
-          className="absolute -right-[14%] -bottom-[30%] aspect-square w-[70%] rounded-full border-[14px] border-surface/20"
+          className="absolute right-[-14%] bottom-[-30%] aspect-square w-[70%] rounded-full border-14 border-surface/20"
         />
         <span
           aria-hidden="true"
-          className="absolute -top-[12%] -left-[8%] aspect-square w-[36%] rounded-full border-[14px] border-surface/20"
+          className="absolute top-[-12%] left-[-8%] aspect-square w-[36%] rounded-full border-14 border-surface/20"
         />
 
         {(artist.region ?? artist.city) ? (
@@ -43,7 +43,7 @@ export function ArtistCard({ artist }: ArtistCardProps) {
 
       <div className="p-5">
         {artist.category ? (
-          <p className="font-mono text-xs tracking-[0.05em] text-ink-subtle uppercase">
+          <p className="font-mono text-xs tracking-wider text-ink-subtle uppercase">
             {artist.category.name}
           </p>
         ) : null}
