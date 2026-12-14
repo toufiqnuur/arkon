@@ -377,7 +377,7 @@ function ContactAside({
 
       {canMessage ? (
         <Link
-          href={`/pesan?seniman=${artist.slug}`}
+          href={`/chats?artist=${artist.slug}`}
           className="mt-5 flex min-h-12 w-full items-center justify-center rounded-pill bg-highlight px-5 font-semibold text-ink transition hover:brightness-95"
         >
           Pesan via Arkon

@@ -66,7 +66,7 @@ export async function createPublicReviewAction(
   try {
     await createPublicReview(session.user.id, artistPageId, parsed.data);
 
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
 
     return {
       ok: true,
@@ -132,7 +132,7 @@ export async function replyReviewAction(
   try {
     await replyToReview(session.user.id, reviewId, parsed.data.reply);
 
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
 
     return {
       ok: true,

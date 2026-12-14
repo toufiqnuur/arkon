@@ -34,7 +34,7 @@ export function SiteHeaderNav() {
           {session ? (
             <>
               <Link
-                href={session.user.role === "artist" ? "/dashboard/chat" : "/pesan"}
+                href={session.user.role === "artist" ? "/dashboard/chat" : "/chats"}
                 className={navigationLinkClass}
               >
                 Pesan

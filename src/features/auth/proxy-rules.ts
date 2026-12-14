@@ -25,7 +25,7 @@ export function getAuthRouteRedirect(pathname: string, role: AuthRole): string |
     return null;
   }
 
-  const roleDestination = role === "artist" ? "/dashboard/panggung" : "/explore";
+  const roleDestination = role === "artist" ? "/dashboard/stages" : "/explore";
 
   if (isOnboardingRoute || isLoginRoute || isRegisterRoute) {
     return roleDestination;

@@ -84,9 +84,9 @@ export async function PUT(
     const data = await replaceDashboardServiceImages(session.user.id, id, parsed.data.imageKeys);
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
     revalidatePath("/dashboard");
-    revalidatePath("/dashboard/layanan");
+    revalidatePath("/dashboard/services");
 
     return Response.json(
       dashboardServiceImagesResponseSchema.parse({

@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 
 const navigationItems = [
   { href: "/accounts", label: "Profil" },
-  { href: "/accounts/ulasan", label: "Ulasan" },
-  { href: "/pesan", label: "Pesan" },
+  { href: "/accounts/reviews", label: "Ulasan" },
+  { href: "/chats", label: "Pesan" },
 ] as const;
 
 export function AccountSidebar() {

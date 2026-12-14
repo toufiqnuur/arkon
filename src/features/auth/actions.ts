@@ -47,7 +47,7 @@ export async function selectAccountRoleAction(
   }
 
   if (session.user.role) {
-    redirect(session.user.role === "artist" ? "/dashboard/panggung" : "/explore");
+    redirect(session.user.role === "artist" ? "/dashboard/stages" : "/explore");
   }
 
   const parsedRole = registrationRoleSchema.safeParse(formData.get("role"));
@@ -71,7 +71,7 @@ export async function selectAccountRoleAction(
     };
   }
 
-  redirect(parsedRole.data === "artist" ? "/dashboard/panggung" : "/explore");
+  redirect(parsedRole.data === "artist" ? "/dashboard/stages" : "/explore");
 }
 
 export async function updateProfileAction(

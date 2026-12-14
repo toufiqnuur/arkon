@@ -168,14 +168,14 @@ export function DashboardProfile() {
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/dashboard/panggung"
+                  href="/dashboard/stages"
                   className="rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-ink-muted hover:bg-surface"
                 >
                   Kelola halaman artist
                 </Link>
                 {profile.artistPage?.isPublished ? (
                   <Link
-                    href={`/seniman/${profile.artistPage.slug}`}
+                    href={`/artist/${profile.artistPage.slug}`}
                     className="rounded-lg bg-inverse px-3 py-2 text-sm font-medium text-ink-inverse hover:bg-inverse"
                   >
                     Lihat halaman publik

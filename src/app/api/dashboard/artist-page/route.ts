@@ -92,8 +92,8 @@ export async function PATCH(request: Request) {
     const data = await updateDashboardArtistPage(session.user.id, input);
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
-    revalidatePath("/dashboard/panggung");
+    revalidatePath("/artist/[slug]", "page");
+    revalidatePath("/dashboard/stages");
 
     return Response.json(
       dashboardArtistPageResponseSchema.parse({

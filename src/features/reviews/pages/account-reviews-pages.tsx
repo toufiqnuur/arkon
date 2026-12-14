@@ -90,7 +90,7 @@ export function AccountReviews() {
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <Link
-                        href={`/seniman/${review.artist.slug}`}
+                        href={`/artist/${review.artist.slug}`}
                         className="text-sm font-medium text-ink hover:underline"
                       >
                         {review.artist.displayName}

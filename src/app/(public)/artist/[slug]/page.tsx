@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Profil Seniman",
 };
 
-export default function ArtistPage({ params }: PageProps<"/seniman/[slug]">) {
+export default function ArtistPage({ params }: PageProps<"/artist/[slug]">) {
   return (
     <Suspense fallback={<ArtistProfileSkeleton />}>
       <ArtistProfileData params={params} />

@@ -164,7 +164,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
               {session ? (
                 <Menu.LinkItem
                   render={
-                    <Link href={session.user.role === "artist" ? "/dashboard/chat" : "/pesan"} />
+                    <Link href={session.user.role === "artist" ? "/dashboard/chat" : "/chats"} />
                   }
                   className={menuItemClass}
                   closeOnClick
@@ -186,7 +186,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                   </Menu.LinkItem>
                   {session.user.role === "user" ? (
                     <Menu.LinkItem
-                      render={<Link href="/accounts/ulasan" />}
+                      render={<Link href="/accounts/reviews" />}
                       className={menuItemClass}
                       closeOnClick
                     >

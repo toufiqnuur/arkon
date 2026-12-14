@@ -24,7 +24,7 @@ async function OnboardingPageContent() {
   const session = await requireSession();
 
   if (session.user.role) {
-    redirect(session.user.role === "artist" ? "/dashboard/panggung" : "/explore");
+    redirect(session.user.role === "artist" ? "/dashboard/stages" : "/explore");
   }
 
   return <OnboardingPanel />;

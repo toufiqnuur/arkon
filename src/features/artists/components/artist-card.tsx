@@ -18,7 +18,7 @@ export function ArtistCard({ artist }: ArtistCardProps) {
 
   return (
     <Link
-      href={`/seniman/${artist.slug}`}
+      href={`/artist/${artist.slug}`}
       className="group block overflow-hidden rounded-lg border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-raise"
     >
       <div className={`relative aspect-[4/3] overflow-hidden ${artTone}`}>

@@ -136,7 +136,7 @@ function ArtistPageView({ page, onEdit }: ArtistPageViewProps) {
       {page.isPublished ? (
         <div className="border-t border-line bg-surface px-5 py-4 sm:px-6">
           <a
-            href={`/seniman/${page.slug}`}
+            href={`/artist/${page.slug}`}
             target="_blank"
             rel="noreferrer"
             className="text-sm font-medium text-ink underline underline-offset-4 hover:text-ink-muted"

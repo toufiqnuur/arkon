@@ -59,7 +59,7 @@ describe("selectAccountRoleAction", () => {
     formData.set("role", "artist");
 
     await expect(selectAccountRoleAction({ ok: false, message: "" }, formData)).rejects.toThrow(
-      "NEXT_REDIRECT:/dashboard/panggung",
+      "NEXT_REDIRECT:/dashboard/stages",
     );
 
     expect(set).toHaveBeenCalledWith({ role: "artist" });

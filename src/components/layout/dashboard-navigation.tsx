@@ -24,9 +24,9 @@ export const dashboardNavigationGroups = [
     label: "Domain",
     items: [
       { href: "/dashboard", label: "Overview", icon: "grid" },
-      { href: "/dashboard/panggung", label: "Panggung", icon: "stage" },
-      { href: "/dashboard/layanan", label: "Layanan", icon: "services" },
-      { href: "/dashboard/ulasan", label: "Ulasan", icon: "reviews" },
+      { href: "/dashboard/stages", label: "Panggung", icon: "stage" },
+      { href: "/dashboard/services", label: "Layanan", icon: "services" },
+      { href: "/dashboard/reviews", label: "Ulasan", icon: "reviews" },
       { href: "/dashboard/chat", label: "Pesan", icon: "message" },
     ],
   },

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Pesan",
 };
 
-export default function PesanPage({ searchParams }: PageProps<"/pesan">) {
+export default function PesanPage({ searchParams }: PageProps<"/chats">) {
   return (
     <Suspense fallback={<p className="text-sm text-ink-subtle">Memuat percakapan…</p>}>
       <PesanContent searchParams={searchParams} />
@@ -25,7 +25,7 @@ async function PesanContent({
 }) {
   const session = await requireSession();
   const params = await searchParams;
-  const rawArtistSlug = params.seniman;
+  const rawArtistSlug = params.artist;
   const artistSlug =
     typeof rawArtistSlug === "string"
       ? createChatConversationRequestSchema.shape.artistSlug.safeParse(rawArtistSlug)

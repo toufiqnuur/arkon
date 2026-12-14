@@ -5,9 +5,9 @@ import { getAuthRouteRedirect } from "../proxy-rules";
 describe("getAuthRouteRedirect", () => {
   it("mengarahkan anonim ke login dari area yang membutuhkan sesi", () => {
     expect(getAuthRouteRedirect("/dashboard", "anonymous")).toBe("/login");
-    expect(getAuthRouteRedirect("/dashboard/layanan", "anonymous")).toBe("/login");
+    expect(getAuthRouteRedirect("/dashboard/services", "anonymous")).toBe("/login");
     expect(getAuthRouteRedirect("/accounts", "anonymous")).toBe("/login");
-    expect(getAuthRouteRedirect("/accounts/ulasan", "anonymous")).toBe("/login");
+    expect(getAuthRouteRedirect("/accounts/reviews", "anonymous")).toBe("/login");
     expect(getAuthRouteRedirect("/onboarding", "anonymous")).toBe("/login");
   });
 
@@ -33,22 +33,22 @@ describe("getAuthRouteRedirect", () => {
 
   it("membolehkan seniman membuka dashboard", () => {
     expect(getAuthRouteRedirect("/dashboard", "artist")).toBeNull();
-    expect(getAuthRouteRedirect("/dashboard/layanan", "artist")).toBeNull();
+    expect(getAuthRouteRedirect("/dashboard/services", "artist")).toBeNull();
   });
 
   it("membolehkan pengguna biasa membuka area akun", () => {
     expect(getAuthRouteRedirect("/accounts", "user")).toBeNull();
-    expect(getAuthRouteRedirect("/accounts/ulasan", "user")).toBeNull();
+    expect(getAuthRouteRedirect("/accounts/reviews", "user")).toBeNull();
   });
 
   it("mengarahkan seniman keluar dari area akun pengguna biasa", () => {
-    expect(getAuthRouteRedirect("/accounts", "artist")).toBe("/dashboard/panggung");
-    expect(getAuthRouteRedirect("/accounts/ulasan", "artist")).toBe("/dashboard/panggung");
+    expect(getAuthRouteRedirect("/accounts", "artist")).toBe("/dashboard/stages");
+    expect(getAuthRouteRedirect("/accounts/reviews", "artist")).toBe("/dashboard/stages");
   });
 
   it("mengarahkan akun yang sudah memilih role dari auth route", () => {
-    expect(getAuthRouteRedirect("/login", "artist")).toBe("/dashboard/panggung");
+    expect(getAuthRouteRedirect("/login", "artist")).toBe("/dashboard/stages");
     expect(getAuthRouteRedirect("/register", "user")).toBe("/explore");
-    expect(getAuthRouteRedirect("/onboarding", "artist")).toBe("/dashboard/panggung");
+    expect(getAuthRouteRedirect("/onboarding", "artist")).toBe("/dashboard/stages");
   });
 });

@@ -138,7 +138,7 @@ export function ChatThread({
           <span className="text-xs text-ink-subtle">{realtimeStatusLabels[realtimeStatus]}</span>
         </div>
         <Link
-          href={`/seniman/${conversation.artist.slug}`}
+          href={`/artist/${conversation.artist.slug}`}
           className="hidden shrink-0 rounded-pill border border-line-strong px-4 py-2 text-sm font-semibold text-ink hover:border-accent sm:inline-flex"
         >
           Lihat profil

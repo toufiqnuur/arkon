@@ -84,9 +84,9 @@ export async function PATCH(
     );
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
     revalidatePath("/dashboard");
-    revalidatePath("/dashboard/layanan");
+    revalidatePath("/dashboard/services");
 
     return Response.json(
       dashboardServiceArchiveResponseSchema.parse({
@@ -147,9 +147,9 @@ export async function PUT(request: Request, context: RouteContext<"/api/dashboar
     const data = await updateDashboardService(session.user.id, id, parsed.data);
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
     revalidatePath("/dashboard");
-    revalidatePath("/dashboard/layanan");
+    revalidatePath("/dashboard/services");
 
     return Response.json(
       dashboardServiceUpdateResponseSchema.parse({
@@ -197,9 +197,9 @@ export async function DELETE(
     const data = await deleteDashboardService(session.user.id, id);
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
     revalidatePath("/dashboard");
-    revalidatePath("/dashboard/layanan");
+    revalidatePath("/dashboard/services");
 
     return Response.json(
       dashboardServiceDeleteResponseSchema.parse({

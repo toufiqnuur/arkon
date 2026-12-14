@@ -103,9 +103,9 @@ export async function POST(request: Request) {
     const data = await createDashboardService(session.user.id, parsed.data);
 
     revalidatePath("/");
-    revalidatePath("/seniman/[slug]", "page");
+    revalidatePath("/artist/[slug]", "page");
     revalidatePath("/dashboard");
-    revalidatePath("/dashboard/layanan");
+    revalidatePath("/dashboard/services");
 
     return Response.json(
       dashboardServiceCreateResponseSchema.parse({
