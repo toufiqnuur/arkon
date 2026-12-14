@@ -104,8 +104,6 @@ Transport dipilih otomatis berdasarkan `NODE_ENV` dengan kontrak event Zod yang 
 
 ## Akun demo
 
-## Akun demo
-
 Seed idempotent membuat 14 profil seniman, 42 layanan, 28 ulasan, 4 kategori, 15 pengguna.
 
 | Role   | Email                                              | Password            |

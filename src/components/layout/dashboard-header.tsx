@@ -33,7 +33,7 @@ export function DashboardHeader({ onToggleSidebar, sidebarExpanded }: DashboardH
         <Drawer.Portal>
           <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-ink/35 opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
           <Drawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-start">
-            <Drawer.Popup className="h-full w-[min(20rem,85vw)] max-w-[85vw] [transform:translateX(var(--drawer-swipe-movement-x))] border-r border-line bg-surface shadow-float transition-transform duration-200 outline-none data-ending-style:[transform:translateX(-100%)] data-starting-style:[transform:translateX(-100%)]">
+            <Drawer.Popup className="h-full w-[min(20rem,85vw)] max-w-[85vw] transform-[translateX(var(--drawer-swipe-movement-x))] border-r border-line bg-surface shadow-float transition-transform duration-200 outline-none data-ending-style:transform-[translateX(-100%)] data-starting-style:transform-[translateX(-100%)]">
               <Drawer.Content className="flex h-full min-h-0 flex-col p-5">
                 <div className="mb-8 flex items-center justify-between gap-4">
                   <div>
