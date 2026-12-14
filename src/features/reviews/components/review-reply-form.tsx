@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 
 import { type ReviewActionState, replyReviewAction } from "@/features/reviews/actions";
 
@@ -12,14 +12,20 @@ interface ReviewReplyFormProps {
 const initialState: ReviewActionState = { ok: false, message: "" };
 
 export function ReviewReplyForm({ reviewId, existingReply }: ReviewReplyFormProps) {
-  const [state, formAction, isPending] = useActionState(replyReviewAction, initialState);
   const [isEditing, setIsEditing] = useState(false);
 
-  useEffect(() => {
-    if (state.ok) {
-      setIsEditing(false);
-    }
-  }, [state.ok]);
+  const [state, formAction, isPending] = useActionState(
+    async (previousState: ReviewActionState, formData: FormData) => {
+      const result = await replyReviewAction(previousState, formData);
+
+      if (result.ok) {
+        setIsEditing(false);
+      }
+
+      return result;
+    },
+    initialState,
+  );
 
   if (!isEditing) {
     return (
