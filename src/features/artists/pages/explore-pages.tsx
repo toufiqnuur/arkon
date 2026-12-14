@@ -8,7 +8,7 @@ import type {
   ArtistCategoryOption,
   ArtistExploreFilters,
   ArtistExploreResult,
-} from "@/features/artists/schema";
+} from "@/features/artists/schema/schema";
 
 interface ExploreDirectoryProps {
   result: ArtistExploreResult;

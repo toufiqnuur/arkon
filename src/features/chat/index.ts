@@ -1,5 +1,14 @@
 /** Public API feature chat: komponen, hooks, query client, dan schema client-safe. */
 
+export { ChatAvatar } from "./components/chat-avatar";
+export { ChatComposer } from "./components/chat-composer";
+export type { ChatConversationFilter } from "./components/chat-conversation-list";
+export { ChatConversationList } from "./components/chat-conversation-list";
+export { ChatThread } from "./components/chat-thread";
+export { ChatWorkspace } from "./components/chat-workspace-pages";
+export { useChatAblyRealtime } from "./hooks/use-chat-ably";
+export type { ChatRealtimeStatus } from "./hooks/use-chat-realtime";
+export { useChatRealtime } from "./hooks/use-chat-realtime";
 export {
   chatConversationsQueryKey,
   chatConversationsQueryOptions,
@@ -13,16 +22,7 @@ export {
   fetchChatRealtimeToken,
   markChatConversationRead,
   sendChatMessage,
-} from "./client-queries";
-export { ChatAvatar } from "./components/chat-avatar";
-export { ChatComposer } from "./components/chat-composer";
-export type { ChatConversationFilter } from "./components/chat-conversation-list";
-export { ChatConversationList } from "./components/chat-conversation-list";
-export { ChatThread } from "./components/chat-thread";
-export { ChatWorkspace } from "./components/chat-workspace-pages";
-export { useChatAblyRealtime } from "./components/use-chat-ably";
-export type { ChatRealtimeStatus } from "./components/use-chat-realtime";
-export { useChatRealtime } from "./components/use-chat-realtime";
+} from "./queries/client-queries";
 export type {
   ChatAblyTokenRequest,
   ChatArtistSummary,

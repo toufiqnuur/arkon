@@ -60,7 +60,7 @@ const SCHEMA_ALLOWED_PATHS = [/^src\/lib\/config\//, /^src\/lib\/db\/schema\//];
  */
 const WEBSOCKET_ALLOWED_FILES = new Set([
   "src/lib/db/client.ts",
-  "src/features/chat/components/use-chat-realtime.ts",
+  "src/features/chat/hooks/use-chat-realtime.ts",
 ]);
 
 async function listFiles(root: string, dir = "src"): Promise<string[]> {

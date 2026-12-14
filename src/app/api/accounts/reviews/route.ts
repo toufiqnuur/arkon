@@ -1,6 +1,6 @@
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
-import { accountReviewsResponseSchema } from "@/features/reviews/account-schema";
-import { getAccountReviews } from "@/features/reviews/queries";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
+import { getAccountReviews } from "@/features/reviews/queries/queries";
+import { accountReviewsResponseSchema } from "@/features/reviews/schema/account-schema";
 import { getSession } from "@/lib/auth/guards";
 
 function errorResponse(status: number, code: string, message: string) {

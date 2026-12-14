@@ -1,8 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
-import type { AccountReviewsData } from "@/features/reviews/account-schema";
-import { accountReviewsResponseSchema } from "@/features/reviews/account-schema";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
+import type { AccountReviewsData } from "@/features/reviews/schema/account-schema";
+import { accountReviewsResponseSchema } from "@/features/reviews/schema/account-schema";
 
 export const accountReviewsQueryKey = ["accounts", "reviews"] as const;
 

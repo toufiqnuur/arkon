@@ -7,14 +7,14 @@ import { Controller, useForm } from "react-hook-form";
 import { Avatar } from "@/components/ui/avatar";
 import { ImageCropper } from "@/components/ui/image-cropper";
 import { StorageImage } from "@/components/ui/storage-image";
-import { deleteArtistMediaUpload } from "@/features/artists/dashboard-queries";
+import { deleteArtistMediaUpload } from "@/features/artists/queries/dashboard-queries";
 import type {
   ArtistPageCategory,
   DashboardArtistPage,
   UpdateArtistPageInput,
   UpdateArtistPageValues,
-} from "@/features/artists/dashboard-schema";
-import { updateArtistPageSchema } from "@/features/artists/dashboard-schema";
+} from "@/features/artists/schema/dashboard-schema";
+import { updateArtistPageSchema } from "@/features/artists/schema/dashboard-schema";
 import { useWilayahOptions } from "@/features/artists/use-wilayah-options";
 import { prepareImage, validateImageFile } from "@/lib/storage/image";
 import { uploadArtistBanner, uploadArtistLogo } from "@/lib/storage/r2-client";

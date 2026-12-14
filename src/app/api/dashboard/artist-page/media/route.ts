@@ -3,7 +3,7 @@ import {
   artistMediaDeleteRequestSchema,
   artistMediaDeleteResponseSchema,
   dashboardErrorResponseSchema,
-} from "@/features/artists/dashboard-schema";
+} from "@/features/artists/schema/dashboard-schema";
 import { getSession } from "@/lib/auth/guards";
 import { db } from "@/lib/db/client";
 import { artistPages } from "@/lib/db/schema";

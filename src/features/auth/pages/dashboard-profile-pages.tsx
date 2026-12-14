@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { Avatar } from "@/components/ui/avatar";
 import { ProfileForm } from "@/features/auth/components/profile-form";
-import { dashboardProfileQueryOptions } from "@/features/auth/dashboard-queries";
+import { dashboardProfileQueryOptions } from "@/features/auth/queries/dashboard-queries";
 import { formatDate } from "@/lib/utils/format-date";
 import { getInitials } from "@/lib/utils/get-initials";
 

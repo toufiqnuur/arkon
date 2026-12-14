@@ -1,14 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
-import {
-  dashboardServiceArchiveResponseSchema,
-  dashboardServiceDeleteResponseSchema,
-  dashboardServiceUpdateResponseSchema,
-  updateServiceArchiveSchema,
-  updateServiceSchema,
-} from "@/features/services/dashboard-schema";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
 import {
   DashboardServiceNotFoundError,
   DashboardServiceStorageError,
@@ -17,6 +10,13 @@ import {
   setDashboardServiceArchived,
   updateDashboardService,
 } from "@/features/services/lib/service";
+import {
+  dashboardServiceArchiveResponseSchema,
+  dashboardServiceDeleteResponseSchema,
+  dashboardServiceUpdateResponseSchema,
+  updateServiceArchiveSchema,
+  updateServiceSchema,
+} from "@/features/services/schema/dashboard-schema";
 import { getSession } from "@/lib/auth/guards";
 
 function errorResponse(

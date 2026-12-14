@@ -9,7 +9,7 @@ import {
   ReviewForbiddenError,
   replyToReview,
 } from "@/features/reviews/lib/service";
-import { createPublicReviewSchema, replyReviewSchema } from "@/features/reviews/schema";
+import { createPublicReviewSchema, replyReviewSchema } from "@/features/reviews/schema/schema";
 import { getSession } from "@/lib/auth/guards";
 
 export interface ReviewActionState {

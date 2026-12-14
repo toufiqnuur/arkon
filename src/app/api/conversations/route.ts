@@ -1,6 +1,6 @@
 import { chatErrorResponse, readJsonBody } from "@/features/chat/lib/http";
 import { ChatAccessError } from "@/features/chat/lib/service";
-import { createChatConversation, getChatConversations } from "@/features/chat/queries";
+import { createChatConversation, getChatConversations } from "@/features/chat/queries/queries";
 import {
   chatConversationsResponseSchema,
   createChatConversationRequestSchema,

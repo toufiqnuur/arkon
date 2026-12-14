@@ -1,7 +1,7 @@
 import { chatErrorResponse } from "@/features/chat/lib/http";
 import { getBearerChatUserId } from "@/features/chat/lib/request-auth";
 import { ChatAccessError, getChatConversationAccess } from "@/features/chat/lib/service";
-import { getChatConversation } from "@/features/chat/queries";
+import { getChatConversation } from "@/features/chat/queries/queries";
 import {
   chatConversationIdParamSchema,
   chatConversationResponseSchema,

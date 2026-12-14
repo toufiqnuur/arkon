@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import type { WilayahItem } from "@/features/artists/wilayah-schema";
-import { wilayahDataSchema } from "@/features/artists/wilayah-schema";
+import type { WilayahItem } from "@/features/artists/schema/wilayah-schema";
+import { wilayahDataSchema } from "@/features/artists/schema/wilayah-schema";
 
 const provincesUrl = "/data/wilayah/provinces.json";
 

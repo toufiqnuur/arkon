@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ArtistProfile } from "@/features/artists";
-import { getArtistProfile } from "@/features/artists/queries";
+import { getArtistProfile } from "@/features/artists/queries/queries";
 import { getSession } from "@/lib/auth/guards";
 
 export const metadata: Metadata = {

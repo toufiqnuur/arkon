@@ -1,18 +1,18 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
+import {
+  createDashboardService,
+  DashboardServiceValidationError,
+} from "@/features/services/lib/service";
+import { getDashboardServices } from "@/features/services/queries/queries";
 import {
   createServiceSchema,
   dashboardServiceCreateResponseSchema,
   dashboardServiceFilterSchema,
   dashboardServicesResponseSchema,
-} from "@/features/services/dashboard-schema";
-import {
-  createDashboardService,
-  DashboardServiceValidationError,
-} from "@/features/services/lib/service";
-import { getDashboardServices } from "@/features/services/queries";
+} from "@/features/services/schema/dashboard-schema";
 import { getSession } from "@/lib/auth/guards";
 
 function errorResponse(

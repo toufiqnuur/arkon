@@ -10,7 +10,7 @@ import {
   HomeHeroCollageSkeleton,
 } from "@/features/artists/components/home-hero";
 import { getArtToneClassByIndex } from "@/features/artists/lib/art-tone";
-import { getArtistDirectory } from "@/features/artists/queries";
+import { getArtistDirectory } from "@/features/artists/queries/queries";
 
 const artistSkeletonKeys = ["satu", "dua", "tiga", "empat", "lima", "enam"] as const;
 

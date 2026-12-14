@@ -1,5 +1,5 @@
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
-import { getAccountProfile } from "@/features/auth/queries";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
+import { getAccountProfile } from "@/features/auth/queries/queries";
 import { accountProfileResponseSchema } from "@/features/auth/schema";
 import { getSession } from "@/lib/auth/guards";
 

@@ -2,10 +2,10 @@ import "server-only";
 
 import { desc, eq } from "drizzle-orm";
 import { cache } from "react";
-import type { AccountReviewsData } from "@/features/reviews/account-schema";
-import { accountReviewsDataSchema } from "@/features/reviews/account-schema";
-import type { DashboardReviewsData } from "@/features/reviews/dashboard-schema";
-import { dashboardReviewsDataSchema } from "@/features/reviews/dashboard-schema";
+import type { AccountReviewsData } from "@/features/reviews/schema/account-schema";
+import { accountReviewsDataSchema } from "@/features/reviews/schema/account-schema";
+import type { DashboardReviewsData } from "@/features/reviews/schema/dashboard-schema";
+import { dashboardReviewsDataSchema } from "@/features/reviews/schema/dashboard-schema";
 import { db } from "@/lib/db/client";
 import { artistPages, reviews, user } from "@/lib/db/schema";
 

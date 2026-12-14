@@ -6,24 +6,24 @@ import { z } from "zod";
 import type {
   DashboardArtistPageData,
   DashboardOverview,
-} from "@/features/artists/dashboard-schema";
+} from "@/features/artists/schema/dashboard-schema";
 import {
   dashboardArtistPageDataSchema,
   dashboardOverviewSchema,
-} from "@/features/artists/dashboard-schema";
+} from "@/features/artists/schema/dashboard-schema";
 import type {
   ArtistCategoryOption,
   ArtistDirectoryData,
   ArtistExploreResult,
   ArtistProfile,
-} from "@/features/artists/schema";
+} from "@/features/artists/schema/schema";
 import {
   ARTIST_EXPLORE_PAGE_SIZE,
   artistCategoryOptionSchema,
   artistDirectoryDataSchema,
   artistExploreResultSchema,
   artistProfileSchema,
-} from "@/features/artists/schema";
+} from "@/features/artists/schema/schema";
 import { db } from "@/lib/db/client";
 import {
   artistLinks,

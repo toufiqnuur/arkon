@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { ArtistProfile as ArtistProfileContract } from "@/features/artists/schema";
+import type { ArtistProfile as ArtistProfileContract } from "@/features/artists/schema/schema";
 
 vi.mock("@/components/ui/storage-image", () => ({
   StorageImage: ({ alt, src }: { alt: string; src: string }) => (

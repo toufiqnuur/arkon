@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
-import { dashboardReviewsResponseSchema } from "@/features/reviews/dashboard-schema";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
+import { dashboardReviewsResponseSchema } from "@/features/reviews/schema/dashboard-schema";
 
 export const dashboardReviewsQueryKey = ["dashboard", "reviews"] as const;
 

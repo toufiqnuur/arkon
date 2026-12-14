@@ -11,7 +11,7 @@ import {
   dashboardErrorResponseSchema,
   dashboardOverviewResponseSchema,
   updateArtistPageSchema,
-} from "../src/features/artists/dashboard-schema";
+} from "../src/features/artists/schema/dashboard-schema";
 import {
   accountProfileResponseSchema,
   dashboardProfileResponseSchema,
@@ -30,8 +30,8 @@ import {
   sendChatMessageRequestSchema,
   sendChatMessageResponseSchema,
 } from "../src/features/chat/schema";
-import { accountReviewsResponseSchema } from "../src/features/reviews/account-schema";
-import { dashboardReviewsResponseSchema } from "../src/features/reviews/dashboard-schema";
+import { accountReviewsResponseSchema } from "../src/features/reviews/schema/account-schema";
+import { dashboardReviewsResponseSchema } from "../src/features/reviews/schema/dashboard-schema";
 import {
   createServiceSchema,
   dashboardServiceArchiveResponseSchema,
@@ -46,7 +46,7 @@ import {
   updateServiceArchiveSchema,
   updateServiceImagesSchema,
   updateServiceSchema,
-} from "../src/features/services/dashboard-schema";
+} from "../src/features/services/schema/dashboard-schema";
 import {
   storageErrorResponseSchema,
   uploadPresignRequestSchema,

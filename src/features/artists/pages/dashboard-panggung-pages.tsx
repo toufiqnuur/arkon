@@ -9,8 +9,8 @@ import {
   dashboardArtistPageQueryKey,
   dashboardArtistPageQueryOptions,
   updateDashboardArtistPage,
-} from "@/features/artists/dashboard-queries";
-import type { DashboardArtistPage } from "@/features/artists/dashboard-schema";
+} from "@/features/artists/queries/dashboard-queries";
+import type { DashboardArtistPage } from "@/features/artists/schema/dashboard-schema";
 import { formatDate } from "@/lib/utils/format-date";
 import { getInitials } from "@/lib/utils/get-initials";
 

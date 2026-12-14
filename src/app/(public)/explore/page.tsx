@@ -3,8 +3,8 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 
 import { ExploreDirectory } from "@/features/artists";
-import { getArtistCategories, getExploreArtists } from "@/features/artists/queries";
-import { parseArtistExploreFilters } from "@/features/artists/schema";
+import { getArtistCategories, getExploreArtists } from "@/features/artists/queries/queries";
+import { parseArtistExploreFilters } from "@/features/artists/schema/schema";
 
 export const metadata: Metadata = {
   title: "Jelajahi Seniman",

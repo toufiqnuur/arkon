@@ -12,7 +12,7 @@ export {
   updateDashboardService,
   updateDashboardServiceArchive,
   updateDashboardServiceImages,
-} from "./dashboard-queries";
+} from "./queries/dashboard-queries";
 export type {
   DashboardService,
   DashboardServiceFilter,
@@ -20,7 +20,7 @@ export type {
   DashboardServicesData,
   ServiceFormInput,
   ServiceFormValues,
-} from "./dashboard-schema";
+} from "./schema/dashboard-schema";
 export {
   createServiceSchema,
   dashboardServiceArchiveResponseSchema,
@@ -42,6 +42,6 @@ export {
   updateServiceArchiveSchema,
   updateServiceImagesSchema,
   updateServiceSchema,
-} from "./dashboard-schema";
+} from "./schema/dashboard-schema";
 export type { ServiceStatus } from "./service-status";
 export { serviceStatusSchema } from "./service-status";

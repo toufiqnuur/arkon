@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { dashboardOverviewQueryOptions } from "@/features/artists/dashboard-queries";
+import { dashboardOverviewQueryOptions } from "@/features/artists/queries/dashboard-queries";
 import { formatDate } from "@/lib/utils/format-date";
 import { formatPriceRange } from "@/lib/utils/format-price";
 

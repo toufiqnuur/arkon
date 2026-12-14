@@ -10,6 +10,11 @@ export {
   ExplorePagination,
 } from "./components/explore-pagination";
 export { HomeCategoryHint, HomeHeroCollage, HomeHeroCollageSkeleton } from "./components/home-hero";
+export { ArtistProfile } from "./pages/artist-detail-pages";
+export { ArtistDirectoryHome } from "./pages/artist-home-pages";
+export { DashboardOverview } from "./pages/dashboard-overview-pages";
+export { DashboardPanggung } from "./pages/dashboard-panggung-pages";
+export { ExploreDirectory } from "./pages/explore-pages";
 export {
   dashboardArtistPageQueryKey,
   dashboardArtistPageQueryOptions,
@@ -17,7 +22,7 @@ export {
   dashboardOverviewQueryOptions,
   deleteArtistMediaUpload,
   updateDashboardArtistPage,
-} from "./dashboard-queries";
+} from "./queries/dashboard-queries";
 export type {
   ArtistPageCategory,
   DashboardArtistPage,
@@ -29,7 +34,7 @@ export type {
   DashboardOverviewResponse,
   UpdateArtistPageInput,
   UpdateArtistPageValues,
-} from "./dashboard-schema";
+} from "./schema/dashboard-schema";
 export {
   artistMediaDeleteRequestSchema,
   artistMediaDeleteResponseSchema,
@@ -43,12 +48,7 @@ export {
   dashboardOverviewResponseSchema,
   dashboardOverviewSchema,
   updateArtistPageSchema,
-} from "./dashboard-schema";
-export { ArtistProfile } from "./pages/artist-detail-pages";
-export { ArtistDirectoryHome } from "./pages/artist-home-pages";
-export { DashboardOverview } from "./pages/dashboard-overview-pages";
-export { DashboardPanggung } from "./pages/dashboard-panggung-pages";
-export { ExploreDirectory } from "./pages/explore-pages";
+} from "./schema/dashboard-schema";
+export type { WilayahData, WilayahItem } from "./schema/wilayah-schema";
+export { wilayahDataSchema, wilayahItemSchema } from "./schema/wilayah-schema";
 export { useProvinces, useWilayahOptions } from "./use-wilayah-options";
-export type { WilayahData, WilayahItem } from "./wilayah-schema";
-export { wilayahDataSchema, wilayahItemSchema } from "./wilayah-schema";

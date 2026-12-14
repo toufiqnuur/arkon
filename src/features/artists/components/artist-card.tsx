@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { getArtToneClass } from "@/features/artists/lib/art-tone";
-import type { ArtistDirectoryItem } from "@/features/artists/schema";
+import type { ArtistDirectoryItem } from "@/features/artists/schema/schema";
 import { getInitials } from "@/lib/utils/get-initials";
 
 interface ArtistCardProps {

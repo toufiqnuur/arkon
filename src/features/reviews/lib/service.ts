@@ -2,7 +2,7 @@ import "server-only";
 
 import { and, eq } from "drizzle-orm";
 
-import type { CreatePublicReviewValues } from "@/features/reviews/schema";
+import type { CreatePublicReviewValues } from "@/features/reviews/schema/schema";
 import { db } from "@/lib/db/client";
 import { getPostgresErrorCode } from "@/lib/db/postgres-error";
 import { artistPages, reviews } from "@/lib/db/schema";

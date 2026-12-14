@@ -1,17 +1,16 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-
-import {
-  dashboardArtistPageResponseSchema,
-  dashboardErrorResponseSchema,
-  updateArtistPageSchema,
-} from "@/features/artists/dashboard-schema";
 import {
   ArtistPageConflictError,
   ArtistPageValidationError,
   updateDashboardArtistPage,
 } from "@/features/artists/lib/artist-page-service";
-import { getDashboardArtistPage } from "@/features/artists/queries";
+import { getDashboardArtistPage } from "@/features/artists/queries/queries";
+import {
+  dashboardArtistPageResponseSchema,
+  dashboardErrorResponseSchema,
+  updateArtistPageSchema,
+} from "@/features/artists/schema/dashboard-schema";
 import { getSession } from "@/lib/auth/guards";
 
 function errorResponse(

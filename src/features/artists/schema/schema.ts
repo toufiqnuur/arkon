@@ -1,8 +1,8 @@
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
 
-import { reviewResponseSchema } from "@/features/reviews/schema";
-import { serviceResponseSchema } from "@/features/services/schema";
+import { reviewResponseSchema } from "@/features/reviews/schema/schema";
+import { serviceResponseSchema } from "@/features/services/schema/schema";
 
 import { artistGallery, artistLinks, artistPages } from "@/lib/db/schema/artists";
 

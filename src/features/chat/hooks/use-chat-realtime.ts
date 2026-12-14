@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { fetchChatRealtimeToken } from "@/features/chat/client-queries";
+import { fetchChatRealtimeToken } from "@/features/chat/queries/client-queries";
 import type { ChatMessage } from "@/features/chat/schema";
 import { chatRealtimeServerEventSchema } from "@/features/chat/schema";
 

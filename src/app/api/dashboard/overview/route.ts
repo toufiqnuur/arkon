@@ -1,8 +1,8 @@
+import { getDashboardOverview } from "@/features/artists/queries/queries";
 import {
   dashboardErrorResponseSchema,
   dashboardOverviewResponseSchema,
-} from "@/features/artists/dashboard-schema";
-import { getDashboardOverview } from "@/features/artists/queries";
+} from "@/features/artists/schema/dashboard-schema";
 import { getSession } from "@/lib/auth/guards";
 
 function errorResponse(status: number, code: string, message: string) {

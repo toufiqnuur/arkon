@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/features/services/dashboard-queries", () => ({
+vi.mock("@/features/services/queries/dashboard-queries", () => ({
   createDashboardService: async () => ({ ok: true, data: { id: "service-1" } }),
   updateDashboardService: async () => ({ ok: true, data: { id: "service-1" } }),
   deleteDashboardService: async () => ({ ok: true, data: { id: "service-1" } }),

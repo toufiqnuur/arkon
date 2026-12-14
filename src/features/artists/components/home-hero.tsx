@@ -1,7 +1,7 @@
 import { io } from "next/cache";
 
 import { getArtToneClass } from "@/features/artists/lib/art-tone";
-import { getArtistDirectory } from "@/features/artists/queries";
+import { getArtistDirectory } from "@/features/artists/queries/queries";
 import { getInitials } from "@/lib/utils/get-initials";
 
 interface HeroTileProps {

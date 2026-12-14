@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dashboardOverviewSchema, updateArtistPageSchema } from "../dashboard-schema";
+import { dashboardOverviewSchema, updateArtistPageSchema } from "../schema/dashboard-schema";
 
 const validService = {
   id: "20000000-0000-4000-8000-000000000001",

@@ -1,6 +1,6 @@
 "use client";
 
-import type { DashboardService } from "@/features/services/dashboard-schema";
+import type { DashboardService } from "@/features/services/schema/dashboard-schema";
 import { formatDate } from "@/lib/utils/format-date";
 import { formatPriceRange } from "@/lib/utils/format-price";
 

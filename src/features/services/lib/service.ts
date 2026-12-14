@@ -2,7 +2,7 @@ import "server-only";
 
 import { and, asc, eq } from "drizzle-orm";
 
-import type { ServiceFormValues } from "@/features/services/dashboard-schema";
+import type { ServiceFormValues } from "@/features/services/schema/dashboard-schema";
 import { db } from "@/lib/db/client";
 import { artistPages, serviceImages, services } from "@/lib/db/schema";
 import {

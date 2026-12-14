@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { StorageImage } from "@/components/ui/storage-image";
 import { getArtToneClass } from "@/features/artists/lib/art-tone";
-import type { ArtistProfile as ArtistProfileContract } from "@/features/artists/schema";
+import type { ArtistProfile as ArtistProfileContract } from "@/features/artists/schema/schema";
 import { ReviewForm } from "@/features/reviews/components/review-form";
 import { ReviewReplyForm } from "@/features/reviews/components/review-reply-form";
 import { formatDate } from "@/lib/utils/format-date";

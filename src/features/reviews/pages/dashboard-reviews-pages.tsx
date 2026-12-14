@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { dashboardReviewsQueryOptions } from "@/features/reviews/dashboard-queries";
+import { dashboardReviewsQueryOptions } from "@/features/reviews/queries/dashboard-queries";
 import { formatDate } from "@/lib/utils/format-date";
 import { getInitials } from "@/lib/utils/get-initials";
 

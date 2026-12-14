@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 
-import { accountReviewsQueryOptions } from "@/features/reviews/account-queries";
+import { accountReviewsQueryOptions } from "@/features/reviews/queries/account-queries";
 import { formatDate } from "@/lib/utils/format-date";
 
 function RatingStars({ rating }: { rating: number }) {

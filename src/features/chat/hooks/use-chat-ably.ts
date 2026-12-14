@@ -7,12 +7,11 @@ import {
   type PubSubClient,
 } from "@ably/pubsub-device";
 import { useEffect, useRef, useState } from "react";
-
-import { fetchChatAblyTokenRequest } from "@/features/chat/client-queries";
 import {
   CHAT_MESSAGE_EVENT_NAME,
   chatConversationChannelName,
 } from "@/features/chat/lib/realtime-channel";
+import { fetchChatAblyTokenRequest } from "@/features/chat/queries/client-queries";
 import { type ChatMessage, chatRealtimeChannelMessageSchema } from "@/features/chat/schema";
 
 import type { ChatRealtimeStatus } from "./use-chat-realtime";

@@ -4,7 +4,7 @@ import {
   artistDirectoryItemSchema,
   artistProfileSchema,
   parseArtistExploreFilters,
-} from "@/features/artists/schema";
+} from "@/features/artists/schema/schema";
 
 const artistId = "10000000-0000-4000-8000-000000000002";
 const categoryId = "10000000-0000-4000-8000-000000000001";

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import type { ChatRealtimeStatus } from "@/features/chat/components/use-chat-realtime";
+import type { ChatRealtimeStatus } from "@/features/chat/hooks/use-chat-realtime";
 import type { ChatConversation, ChatMessage } from "@/features/chat/schema";
 
 import { ChatAvatar } from "./chat-avatar";

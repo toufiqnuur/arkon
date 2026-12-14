@@ -11,12 +11,11 @@ import {
   createChatConversation,
   markChatConversationRead,
   sendChatMessage,
-} from "@/features/chat/client-queries";
+} from "@/features/chat/queries/client-queries";
 import type { ChatConversation, ChatMessage, ChatMessagesData } from "@/features/chat/schema";
-
+import { useChatRealtime } from "../hooks/use-chat-realtime";
 import { type ChatConversationFilter, ChatConversationList } from "./chat-conversation-list";
 import { ChatThread } from "./chat-thread";
-import { useChatRealtime } from "./use-chat-realtime";
 
 function ChatWorkspaceSkeleton() {
   return (

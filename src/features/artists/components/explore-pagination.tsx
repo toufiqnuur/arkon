@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { ArtistExploreFilters } from "@/features/artists/schema";
+import type { ArtistExploreFilters } from "@/features/artists/schema/schema";
 
 interface ExplorePaginationProps {
   filters: ArtistExploreFilters;

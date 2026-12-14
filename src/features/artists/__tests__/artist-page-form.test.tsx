@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/features/artists/dashboard-queries", () => ({
+vi.mock("@/features/artists/queries/dashboard-queries", () => ({
   deleteArtistMediaUpload: async () => ({ ok: true, data: { deleted: true } }),
 }));
 

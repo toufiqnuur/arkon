@@ -10,11 +10,11 @@ import {
   dashboardServicesQueryOptions,
   deleteDashboardService,
   updateDashboardServiceArchive,
-} from "@/features/services/dashboard-queries";
+} from "@/features/services/queries/dashboard-queries";
 import type {
   DashboardService,
   DashboardServiceFilter,
-} from "@/features/services/dashboard-schema";
+} from "@/features/services/schema/dashboard-schema";
 
 const filters: Array<{ value: DashboardServiceFilter; label: string }> = [
   { value: "all", label: "Semua" },

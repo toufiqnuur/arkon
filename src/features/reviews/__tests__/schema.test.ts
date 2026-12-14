@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createPublicReviewSchema, replyReviewSchema, reviewInsertSchema } from "../schema";
+import { createPublicReviewSchema, replyReviewSchema, reviewInsertSchema } from "../schema/schema";
 
 const validReview = {
   artistPageId: "10000000-0000-4000-8000-000000000001",

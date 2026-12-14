@@ -2,7 +2,7 @@ import { chatErrorResponse, readJsonBody } from "@/features/chat/lib/http";
 import { publishChatMessage } from "@/features/chat/lib/publish";
 import { getBearerChatUserId } from "@/features/chat/lib/request-auth";
 import { ChatAccessError, sendChatMessage } from "@/features/chat/lib/service";
-import { getChatMessages } from "@/features/chat/queries";
+import { getChatMessages } from "@/features/chat/queries/queries";
 import {
   chatConversationIdParamSchema,
   chatMessagesResponseSchema,

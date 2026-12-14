@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Avatar } from "@/components/ui/avatar";
-import { accountProfileQueryOptions } from "@/features/auth/account-queries";
 import { ProfileForm } from "@/features/auth/components/profile-form";
+import { accountProfileQueryOptions } from "@/features/auth/queries/account-queries";
 import { formatDate } from "@/lib/utils/format-date";
 import { getInitials } from "@/lib/utils/get-initials";
 

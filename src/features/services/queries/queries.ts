@@ -3,8 +3,8 @@ import "server-only";
 import { asc, desc, eq } from "drizzle-orm";
 import { cache } from "react";
 
-import type { DashboardServicesData } from "@/features/services/dashboard-schema";
-import { dashboardServicesDataSchema } from "@/features/services/dashboard-schema";
+import type { DashboardServicesData } from "@/features/services/schema/dashboard-schema";
+import { dashboardServicesDataSchema } from "@/features/services/schema/dashboard-schema";
 import { db } from "@/lib/db/client";
 import { artistPages, serviceImages, services } from "@/lib/db/schema";
 import { buildStoragePublicUrl } from "@/lib/storage/r2-server";

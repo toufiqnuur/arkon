@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dashboardReviewsDataSchema } from "../dashboard-schema";
+import { dashboardReviewsDataSchema } from "../schema/dashboard-schema";
 
 const validReview = {
   id: "40000000-0000-4000-8000-000000000001",

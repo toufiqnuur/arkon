@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import provinces from "../../../../public/data/wilayah/provinces.json";
 import regencies from "../../../../public/data/wilayah/regencies/34.json";
-import { wilayahDataSchema } from "../wilayah-schema";
+import { wilayahDataSchema } from "../schema/wilayah-schema";
 
 describe("wilayahDataSchema", () => {
   it("memvalidasi data provinsi statis", () => {

@@ -1,10 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { dashboardErrorResponseSchema } from "@/features/artists/dashboard-schema";
+import { dashboardErrorResponseSchema } from "@/features/artists/schema/dashboard-schema";
 import type {
   DashboardServiceFilter,
   ServiceFormValues,
-} from "@/features/services/dashboard-schema";
+} from "@/features/services/schema/dashboard-schema";
 import {
   dashboardServiceArchiveResponseSchema,
   dashboardServiceCreateResponseSchema,
@@ -13,7 +13,7 @@ import {
   dashboardServiceImagesResponseSchema,
   dashboardServicesResponseSchema,
   dashboardServiceUpdateResponseSchema,
-} from "@/features/services/dashboard-schema";
+} from "@/features/services/schema/dashboard-schema";
 
 export const dashboardServicesQueryKey = ["dashboard", "services"] as const;
 

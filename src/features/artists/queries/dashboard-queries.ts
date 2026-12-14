@@ -1,12 +1,12 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import type { UpdateArtistPageValues } from "@/features/artists/dashboard-schema";
+import type { UpdateArtistPageValues } from "@/features/artists/schema/dashboard-schema";
 import {
   artistMediaDeleteResponseSchema,
   dashboardArtistPageResponseSchema,
   dashboardErrorResponseSchema,
   dashboardOverviewResponseSchema,
-} from "@/features/artists/dashboard-schema";
+} from "@/features/artists/schema/dashboard-schema";
 
 export const dashboardOverviewQueryKey = ["dashboard", "overview"] as const;
 

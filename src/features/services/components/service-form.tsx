@@ -11,13 +11,13 @@ import {
   deleteDashboardServiceImages,
   updateDashboardService,
   updateDashboardServiceImages,
-} from "@/features/services/dashboard-queries";
+} from "@/features/services/queries/dashboard-queries";
 import type {
   DashboardService,
   ServiceFormInput,
   ServiceFormValues,
-} from "@/features/services/dashboard-schema";
-import { MAX_SERVICE_IMAGES, serviceFormSchema } from "@/features/services/dashboard-schema";
+} from "@/features/services/schema/dashboard-schema";
+import { MAX_SERVICE_IMAGES, serviceFormSchema } from "@/features/services/schema/dashboard-schema";
 import { prepareImage, validateImageFile } from "@/lib/storage/image";
 import { uploadServiceImage } from "@/lib/storage/r2-client";
 
