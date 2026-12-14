@@ -42,6 +42,10 @@ const NEXT_SPECIAL_FILES = new Set([
 const HOOK_PATTERN =
   /\b(useState|useEffect|useLayoutEffect|useMemo|useCallback|useRef|useContext|useReducer|useTransition|useDeferredValue|useQuery|useMutation|usePathname|useRouter|useSearchParams|useParams|useForm|useSession|useActionState)\s*\(/;
 
+// Komentar yang diizinkan: directive/perintah tooling, bukan penjelasan kode.
+const ALLOWED_COMMENT_PATTERN = /\/\/\s*biome-ignore|\/\/\s*@|@__PURE__/;
+const STRING_LITERAL_PATTERN = /(["'`])(?:\\.|(?!\1).)*\1/g;
+
 const RAW_PALETTE_PATTERN =
   /\b(?:bg|text|border|ring|fill|stroke|from|via|to|divide|outline|decoration|placeholder|shadow)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?\b/;
 
@@ -88,6 +92,25 @@ async function listFiles(root: string, dir = "src"): Promise<string[]> {
 
 function isTestFile(file: string) {
   return /\.(test|int\.test)\.tsx?$/.test(file);
+}
+
+function hasForbiddenComment(content: string) {
+  for (const line of content.split("\n")) {
+    const stripped = line.replace(STRING_LITERAL_PATTERN, '""');
+    const hashIndex = stripped.indexOf("//");
+    const blockIndex = stripped.indexOf("/*");
+    const commentIndex =
+      hashIndex === -1
+        ? blockIndex
+        : blockIndex === -1
+          ? hashIndex
+          : Math.min(hashIndex, blockIndex);
+    if (commentIndex === -1) continue;
+    if (commentIndex > 0 && stripped[commentIndex - 1] === ":") continue;
+    if (ALLOWED_COMMENT_PATTERN.test(line)) continue;
+    return true;
+  }
+  return false;
 }
 
 function isSchemaFile(file: string) {
@@ -175,6 +198,14 @@ export async function runProjectRuleChecks(root: string): Promise<RuleViolation[
 
     if (!skipContentChecks && /(^|\s)enum\s+[A-Z]/.test(content)) {
       report("no-enum", file, "Gunakan union literal, bukan enum.");
+    }
+
+    if (!skipContentChecks && hasForbiddenComment(content)) {
+      report(
+        "no-code-comments",
+        file,
+        "Kode tidak boleh mengandung komentar; hanya directive tooling (biome-ignore, @ts-*, @vitest-*, @__PURE__) yang diizinkan.",
+      );
     }
 
     if (!skipContentChecks && RAW_PALETTE_PATTERN.test(content)) {

@@ -19,5 +19,6 @@
   "src/features/artists/hooks.ts": "export function useThing() { return useState(0); }\n",
   "src/features/contoh/components/contoh-form.tsx": "export function ContohForm() {\n  return null;\n}\n",
   "src/app/profile/page.tsx": "import { ProfileView } from \"@/features/users/components/profile-view\";\nexport default function ProfilePage() { return <ProfileView />; }\n",
-  "src/features/artists/components/index.ts": "export const value = 1;\n"
+  "src/features/artists/components/index.ts": "export const value = 1;\n",
+  "src/components/comment-violation.ts": "const value = 1; // komentar terlarang\n"
 }

@@ -16,11 +16,6 @@ import { type ChatMessage, chatRealtimeChannelMessageSchema } from "@/features/c
 
 import type { ChatRealtimeStatus } from "./use-chat-realtime";
 
-/**
- * Transport realtime production berbasis Ably dengan token auth dari
- * `/api/chat/ably/token` (clientId = id user yang masuk). Kontrak event Zod
- * sama dengan transport WebSocket lokal development.
- */
 export function useChatAblyRealtime(
   conversationId: string | null,
   onMessage: (message: ChatMessage) => void,
@@ -58,7 +53,6 @@ export function useChatAblyRealtime(
         }
         case "disconnected":
         case "suspended": {
-          // Ably mencoba ulang koneksi secara otomatis.
           setStatus("reconnecting");
           break;
         }
@@ -91,8 +85,6 @@ export function useChatAblyRealtime(
       return;
     }
 
-    // Channel secara implisit attach saat koneksi siap, jadi subscribe boleh
-    // dilakukan sebelum status connected.
     const channel = client.channels.get(chatConversationChannelName(conversationId));
 
     function handleMessage(message: InboundMessage) {

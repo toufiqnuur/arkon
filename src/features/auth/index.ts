@@ -1,5 +1,3 @@
-/** Public API feature auth: komponen, hooks, query client, dan schema client-safe. */
-
 export { DemoLoginButton } from "./components/demo-login-button";
 export { ProfileForm } from "./components/profile-form";
 export { SocialLoginButton } from "./components/social-login-button";
@@ -13,8 +11,6 @@ export {
   dashboardProfileQueryKey,
   dashboardProfileQueryOptions,
 } from "./queries/dashboard-queries";
-// Type AccountProfile dan DashboardProfile dari schema tidak diexport karena
-// bentrok dengan nama komponen pages; akses lewat @/features/auth/schema.
 export type {
   LoginInput,
   ProfileUpdateInput,

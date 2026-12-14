@@ -9,7 +9,6 @@ export async function publishChatMessage(message: ChatMessage) {
     try {
       await publishChatMessageToAbly(message);
     } catch (error) {
-      // Fan-out realtime bersifat best-effort; pesan tetap tersimpan di database.
       console.error("Publish pesan chat ke Ably gagal.", error);
     }
 
@@ -37,7 +36,5 @@ export async function publishChatMessage(message: ChatMessage) {
       body: payload,
       signal: AbortSignal.timeout(1500),
     });
-  } catch {
-    // Pesan tetap tersimpan di database ketika publisher realtime lokal unavailable.
-  }
+  } catch {}
 }

@@ -6,13 +6,8 @@ import {
 } from "@/features/chat/lib/realtime-channel";
 import type { ChatMessage } from "@/features/chat/schema";
 
-/** TTL token Ably; client memperbarui otomatis lewat authCallback saat mendekati kedaluwarsa. */
 const CHAT_TOKEN_TTL_MS = 60 * 60 * 1000;
 
-/**
- * Capability token client: hanya subscribe + presence pada channel percakapan.
- * Client tidak pernah publish langsung; pesan selalu lewat Route Handler.
- */
 const CHAT_CLIENT_CAPABILITY = {
   "chat:conversation:*": ["subscribe", "presence"],
 } satisfies TokenParams["capability"];

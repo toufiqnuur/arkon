@@ -1,5 +1,3 @@
-/** Public API feature reviews: komponen, hooks, query client, dan schema client-safe. */
-
 export { ReviewForm } from "./components/review-form";
 export { ReviewReplyForm } from "./components/review-reply-form";
 export { AccountReviews } from "./pages/account-reviews-pages";

@@ -1,5 +1,3 @@
-/** Public API feature artists: komponen, hooks, query client, dan schema client-safe. */
-
 export { ArtistCard } from "./components/artist-card";
 export { ArtistPageForm } from "./components/artist-page-form";
 export { ArtistSearchBar } from "./components/artist-search-bar";
@@ -29,8 +27,6 @@ export type {
   DashboardArtistPageData,
   DashboardErrorResponse,
   DashboardLatestService,
-  // Type DashboardOverview dari dashboard-schema tidak diexport karena bentrok
-  // dengan nama komponen pages; akses lewat @/features/artists/dashboard-schema.
   DashboardOverviewResponse,
   UpdateArtistPageInput,
   UpdateArtistPageValues,

@@ -4,17 +4,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface ArtistSearchBarProps {
-  /** Nilai awal kata kunci. */
   initialQuery?: string;
-  /** URL tujuan saat form disubmit. */
   action?: string;
   placeholder?: string;
   submitLabel?: string;
   tone?: "surface" | "inverse";
-  /**
-   * Slot kontrol filter tambahan, misalnya `<select name="kategori">`.
-   * Kontrol native di dalam slot otomatis ikut terkirim saat form disubmit.
-   */
   filterOption?: React.ReactNode;
 }
 

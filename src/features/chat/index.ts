@@ -1,5 +1,3 @@
-/** Public API feature chat: komponen, hooks, query client, dan schema client-safe. */
-
 export { ChatAvatar } from "./components/chat-avatar";
 export { ChatComposer } from "./components/chat-composer";
 export type { ChatConversationFilter } from "./components/chat-conversation-list";

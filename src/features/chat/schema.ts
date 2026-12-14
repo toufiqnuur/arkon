@@ -152,7 +152,6 @@ export const chatAblyTokenResponseSchema = z
   })
   .meta({ id: "ChatAblyTokenResponse" });
 
-/** Payload event `message.created` pada channel Ably `chat:conversation:{id}`. */
 export const chatRealtimeChannelMessageSchema = z
   .object({
     message: chatMessageSchema,

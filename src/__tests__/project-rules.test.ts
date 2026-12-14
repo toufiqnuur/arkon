@@ -54,6 +54,7 @@ describe("detektor aturan (fixture)", () => {
       "no-deprecated-query-helpers",
       "no-experimental-ppr",
       "no-raw-palette-classes",
+      "no-code-comments",
       "no-enum",
       "query-key-must-be-array",
       "no-custom-websocket",

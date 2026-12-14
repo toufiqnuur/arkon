@@ -1,5 +1,3 @@
-/** Public API feature services: komponen, hooks, query client, dan schema client-safe. */
-
 export { DashboardServiceCard } from "./components/dashboard-service-card";
 export { DashboardServices } from "./components/dashboard-services-pages";
 export { ServiceForm } from "./components/service-form";
