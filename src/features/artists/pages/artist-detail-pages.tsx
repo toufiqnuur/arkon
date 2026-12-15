@@ -105,7 +105,7 @@ function ArtistIdentity({ artist }: { artist: ArtistProfileContract }) {
   const initial = getPrimaryInitial(artist.displayName);
 
   return (
-    <div className="size-28 shrink-0 overflow-hidden rounded-[32px] border-[6px] border-canvas bg-inverse">
+    <div className="relative size-28 shrink-0 overflow-hidden rounded-[32px] border-[6px] border-canvas bg-inverse">
       {artist.logoUrl ? (
         <StorageImage
           src={artist.logoUrl}
