@@ -3,7 +3,7 @@ import "server-only";
 import { and, eq } from "drizzle-orm";
 
 import { chatMessageSchema } from "@/features/chat/schema";
-import { db } from "@/lib/db/client";
+import { db, getPoolDb } from "@/lib/db/client";
 import { artistPages, conversations, messages } from "@/lib/db/schema";
 
 export type ChatParticipantRole = "user" | "artist";
@@ -76,7 +76,7 @@ export async function createChatConversationForUser(actorId: string, artistSlug:
     );
   }
 
-  return db.transaction(async (tx) => {
+  return getPoolDb().transaction(async (tx) => {
     const [created] = await tx
       .insert(conversations)
       .values({
@@ -107,7 +107,7 @@ export async function createChatConversationForUser(actorId: string, artistSlug:
 }
 
 export async function sendChatMessage(actorId: string, conversationId: string, body: string) {
-  return db.transaction(async (tx) => {
+  return getPoolDb().transaction(async (tx) => {
     const [conversation] = await tx
       .select({
         id: conversations.id,

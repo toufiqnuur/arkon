@@ -1,7 +1,8 @@
 import "server-only";
 
-import { neonConfig, Pool } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-serverless";
+import { neon, neonConfig, Pool } from "@neondatabase/serverless";
+import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
+import { drizzle as drizzleServerless } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 
 import { env } from "@/lib/config/env";
@@ -32,7 +33,11 @@ if (process.env.NODE_ENV !== "production") {
   globalForDatabase.arkonDatabasePool = pool;
 }
 
-export const db = drizzle({
-  client: pool,
+export const db = drizzleHttp({
+  client: neon(env.DATABASE_URL),
   schema,
 });
+
+export function getPoolDb() {
+  return drizzleServerless({ client: pool, schema });
+}

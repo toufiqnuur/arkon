@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
 import { auth } from "@/lib/auth/auth";
-import { db } from "@/lib/db/client";
+import { db, getPoolDb } from "@/lib/db/client";
 import {
   artistLinks,
   artistPages,
@@ -932,7 +932,7 @@ async function main() {
 
   const artistIds = Object.values(artistPageIds);
 
-  await db.transaction(async (tx) => {
+  await getPoolDb().transaction(async (tx) => {
     for (const category of seedCategories) {
       await tx
         .insert(categories)
