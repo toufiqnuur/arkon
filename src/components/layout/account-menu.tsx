@@ -14,13 +14,14 @@ interface AccountMenuNavigationItem {
 }
 
 interface AccountMenuProps {
-  navigationItems: readonly AccountMenuNavigationItem[];
+  navigationItems?: readonly AccountMenuNavigationItem[];
+  variant?: "site" | "accounts";
 }
 
 const menuItemClass =
   "block rounded-md px-4 py-3.5 text-base text-ink outline-none data-highlighted:bg-canvas";
 
-export function AccountMenu({ navigationItems }: AccountMenuProps) {
+export function AccountMenu({ navigationItems = [], variant = "site" }: AccountMenuProps) {
   const { data: session, isPending } = authClient.useSession();
   const { isLoggingOut, logoutError, handleLogout } = useLogout();
 
@@ -140,43 +141,45 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                 </div>
               ) : null}
 
-              {navigationItems.map((item) => (
-                <Menu.LinkItem
-                  key={item.href}
-                  render={<Link href={item.href} />}
-                  className={menuItemClass}
-                  closeOnClick
-                >
-                  {item.label}
-                </Menu.LinkItem>
-              ))}
-
-              {session?.user.role === "artist" ? (
-                <Menu.LinkItem
-                  render={<Link href="/dashboard" />}
-                  className={menuItemClass}
-                  closeOnClick
-                >
-                  Dashboard
-                </Menu.LinkItem>
-              ) : null}
-
-              {session ? (
-                <Menu.LinkItem
-                  render={
-                    <Link href={session.user.role === "artist" ? "/dashboard/chat" : "/chats"} />
-                  }
-                  className={menuItemClass}
-                  closeOnClick
-                >
-                  Pesan
-                </Menu.LinkItem>
-              ) : null}
-
-              <Menu.Separator className="my-2 h-px bg-line" />
-
-              {session ? (
+              {variant === "site" ? (
                 <>
+                  {navigationItems.map((item) => (
+                    <Menu.LinkItem
+                      key={item.href}
+                      render={<Link href={item.href} />}
+                      className={menuItemClass}
+                      closeOnClick
+                    >
+                      {item.label}
+                    </Menu.LinkItem>
+                  ))}
+
+                  {session?.user.role === "artist" ? (
+                    <Menu.LinkItem
+                      render={<Link href="/dashboard" />}
+                      className={menuItemClass}
+                      closeOnClick
+                    >
+                      Dashboard
+                    </Menu.LinkItem>
+                  ) : null}
+
+                  {session ? (
+                    <Menu.LinkItem
+                      render={
+                        <Link
+                          href={session.user.role === "artist" ? "/dashboard/chat" : "/chats"}
+                        />
+                      }
+                      className={menuItemClass}
+                      closeOnClick
+                    >
+                      Pesan
+                    </Menu.LinkItem>
+                  ) : null}
+
+                  <Menu.Separator className="my-2 h-px bg-line" />
+
                   <Menu.LinkItem
                     render={<Link href={profileHref} />}
                     className={menuItemClass}
@@ -184,7 +187,7 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                   >
                     Profil saya
                   </Menu.LinkItem>
-                  {session.user.role === "user" ? (
+                  {session?.user.role === "user" ? (
                     <Menu.LinkItem
                       render={<Link href="/accounts/reviews" />}
                       className={menuItemClass}
@@ -193,9 +196,13 @@ export function AccountMenu({ navigationItems }: AccountMenuProps) {
                       Ulasan saya
                     </Menu.LinkItem>
                   ) : null}
+                </>
+              ) : null}
 
-                  <Menu.Separator className="my-2 h-px bg-line" />
+              <Menu.Separator className="my-2 h-px bg-line" />
 
+              {session ? (
+                <>
                   <Menu.Item
                     closeOnClick={false}
                     disabled={isLoggingOut}

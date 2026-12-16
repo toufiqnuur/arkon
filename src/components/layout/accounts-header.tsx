@@ -3,12 +3,6 @@ import Link from "next/link";
 import { AccountMenu } from "@/components/layout/account-menu";
 import Identity from "@/components/ui/identity";
 
-const accountMenuItems = [
-  { href: "/accounts", label: "Profil" },
-  { href: "/accounts/reviews", label: "Ulasan" },
-  { href: "/chats", label: "Pesan" },
-] as const;
-
 export function AccountsHeader() {
   return (
     <header className="border-b border-line bg-canvas">
@@ -16,7 +10,7 @@ export function AccountsHeader() {
         <Link href="/" className="rounded-pill" aria-label="Beranda Arkon">
           <Identity />
         </Link>
-        <AccountMenu navigationItems={accountMenuItems} />
+        <AccountMenu variant="accounts" />
       </div>
     </header>
   );
