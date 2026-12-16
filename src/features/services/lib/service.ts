@@ -1,8 +1,10 @@
 import "server-only";
 
 import { and, asc, eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 
 import type { ServiceFormValues } from "@/features/services/schema/dashboard-schema";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { db } from "@/lib/db/client";
 import { artistPages, serviceImages, services } from "@/lib/db/schema";
 import {
@@ -103,6 +105,9 @@ export async function setDashboardServiceArchived(
     })
     .where(eq(services.id, serviceId));
 
+  revalidateTag(CACHE_TAGS.services, "max");
+  revalidateTag(CACHE_TAGS.artists, "max");
+
   return {
     id: serviceId,
     archivedAt: archivedAt?.toISOString() ?? null,
@@ -124,6 +129,9 @@ export async function deleteDashboardService(userId: string, serviceId: string) 
   }
 
   await db.delete(services).where(eq(services.id, serviceId));
+
+  revalidateTag(CACHE_TAGS.services, "max");
+  revalidateTag(CACHE_TAGS.artists, "max");
 
   return {
     id: serviceId,
@@ -154,6 +162,9 @@ export async function createDashboardService(userId: string, input: ServiceFormV
     throw new Error("Layanan gagal dibuat.");
   }
 
+  revalidateTag(CACHE_TAGS.services, "max");
+  revalidateTag(CACHE_TAGS.artists, "max");
+
   return { id: created.id };
 }
 
@@ -180,6 +191,9 @@ export async function updateDashboardService(
       updatedAt,
     })
     .where(eq(services.id, serviceId));
+
+  revalidateTag(CACHE_TAGS.services, "max");
+  revalidateTag(CACHE_TAGS.artists, "max");
 
   return {
     id: serviceId,
@@ -220,6 +234,9 @@ export async function replaceDashboardServiceImages(
       })),
     );
   }
+
+  revalidateTag(CACHE_TAGS.services, "max");
+  revalidateTag(CACHE_TAGS.artists, "max");
 
   for (const key of removedKeys) {
     await deleteStorageObject(key).catch(() => undefined);

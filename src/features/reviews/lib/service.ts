@@ -1,8 +1,10 @@
 import "server-only";
 
 import { and, eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 
 import type { CreatePublicReviewValues } from "@/features/reviews/schema/schema";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { db } from "@/lib/db/client";
 import { getPostgresErrorCode } from "@/lib/db/postgres-error";
 import { artistPages, reviews } from "@/lib/db/schema";
@@ -63,6 +65,9 @@ export async function createPublicReview(
       throw new Error("Ulasan gagal dibuat.");
     }
 
+    revalidateTag(CACHE_TAGS.reviews, "max");
+    revalidateTag(CACHE_TAGS.artists, "max");
+
     return {
       id: created.id,
       rating: created.rating,
@@ -107,6 +112,8 @@ export async function replyToReview(userId: string, reviewId: string, reply: str
       updatedAt: new Date(),
     })
     .where(eq(reviews.id, reviewId));
+
+  revalidateTag(CACHE_TAGS.reviews, "max");
 
   return {
     id: reviewId,

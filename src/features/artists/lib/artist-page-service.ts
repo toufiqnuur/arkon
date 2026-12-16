@@ -3,12 +3,14 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 import { getDashboardArtistPage } from "@/features/artists/queries/queries";
 import type {
   DashboardArtistPageData,
   UpdateArtistPageValues,
 } from "@/features/artists/schema/dashboard-schema";
 import { wilayahDataSchema } from "@/features/artists/schema/wilayah-schema";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { db } from "@/lib/db/client";
 import { getPostgresErrorCode } from "@/lib/db/postgres-error";
 import { artistPages, categories } from "@/lib/db/schema";
@@ -237,6 +239,8 @@ export async function updateDashboardArtistPage(
   if (oldBannerKey && oldBannerKey !== input.bannerKey) {
     await deleteStorageObject(oldBannerKey).catch(() => undefined);
   }
+
+  revalidateTag(CACHE_TAGS.artists, "max");
 
   return getDashboardArtistPage(userId);
 }

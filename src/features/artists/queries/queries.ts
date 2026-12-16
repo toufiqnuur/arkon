@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, asc, count, desc, eq, ilike, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { cacheLife, cacheTag } from "next/cache";
 import { cache } from "react";
 import { z } from "zod";
 import type {
@@ -24,6 +25,7 @@ import {
   artistExploreResultSchema,
   artistProfileSchema,
 } from "@/features/artists/schema/schema";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { db } from "@/lib/db/client";
 import {
   artistLinks,
@@ -38,7 +40,34 @@ import { buildStoragePublicUrl } from "@/lib/storage/r2-server";
 
 export const ARTIST_DIRECTORY_FEATURED_LIMIT = 6;
 
-export const getArtistDirectory = cache(async (): Promise<ArtistDirectoryData> => {
+export async function getArtistDirectory(): Promise<ArtistDirectoryData> {
+  "use cache";
+  cacheLife("catalog");
+  cacheTag(CACHE_TAGS.artists, CACHE_TAGS.categories);
+
+  const serviceStats = db
+    .select({
+      artistPageId: services.artistPageId,
+      serviceCount: sql<number>`count(*)::int`.as("service_count"),
+    })
+    .from(services)
+    .where(and(eq(services.status, "active"), isNull(services.archivedAt)))
+    .groupBy(services.artistPageId)
+    .as("service_stats");
+
+  const reviewStats = db
+    .select({
+      artistPageId: reviews.artistPageId,
+      reviewCount: sql<number>`count(*)::int`.as("review_count"),
+      averageRating: sql<string>`round(avg(${reviews.rating})::numeric, 1)::text`.as(
+        "average_rating",
+      ),
+      rawAvg: sql<number>`avg(${reviews.rating})`.as("raw_avg"),
+    })
+    .from(reviews)
+    .groupBy(reviews.artistPageId)
+    .as("review_stats");
+
   const [artistRows, categoryRows, provinceRows] = await Promise.all([
     db
       .select({
@@ -51,36 +80,18 @@ export const getArtistDirectory = cache(async (): Promise<ArtistDirectoryData> =
         categoryId: categories.id,
         categoryName: categories.name,
         categorySlug: categories.slug,
-        serviceCount: sql<number>`count(distinct ${services.id}) filter (where ${services.status} = 'active' and ${services.archivedAt} is null)::int`,
-        reviewCount: sql<number>`count(distinct ${reviews.id})::int`,
-        averageRating: sql<string | null>`round(avg(${reviews.rating})::numeric, 1)::text`,
+        serviceCount: sql<number>`coalesce(${serviceStats.serviceCount}, 0)`,
+        reviewCount: sql<number>`coalesce(${reviewStats.reviewCount}, 0)`,
+        averageRating: reviewStats.averageRating,
       })
       .from(artistPages)
       .leftJoin(categories, eq(categories.id, artistPages.categoryId))
-      .leftJoin(
-        services,
-        and(
-          eq(services.artistPageId, artistPages.id),
-          eq(services.status, "active"),
-          isNull(services.archivedAt),
-        ),
-      )
-      .leftJoin(reviews, eq(reviews.artistPageId, artistPages.id))
+      .leftJoin(serviceStats, eq(serviceStats.artistPageId, artistPages.id))
+      .leftJoin(reviewStats, eq(reviewStats.artistPageId, artistPages.id))
       .where(eq(artistPages.isPublished, true))
-      .groupBy(
-        artistPages.id,
-        artistPages.slug,
-        artistPages.displayName,
-        artistPages.tagline,
-        artistPages.city,
-        artistPages.region,
-        categories.id,
-        categories.name,
-        categories.slug,
-      )
       .orderBy(
-        desc(sql`avg(${reviews.rating})`),
-        desc(sql`count(distinct ${reviews.id})`),
+        sql`${reviewStats.rawAvg} DESC NULLS LAST`,
+        desc(sql`coalesce(${reviewStats.reviewCount}, 0)`),
         asc(artistPages.displayName),
       )
       .limit(ARTIST_DIRECTORY_FEATURED_LIMIT),
@@ -89,14 +100,14 @@ export const getArtistDirectory = cache(async (): Promise<ArtistDirectoryData> =
         id: categories.id,
         slug: categories.slug,
         name: categories.name,
-        artistCount: sql<number>`count(distinct ${artistPages.id})::int`,
+        artistCount: sql<number>`count(${artistPages.id})::int`,
       })
       .from(categories)
       .leftJoin(
         artistPages,
         and(eq(artistPages.categoryId, categories.id), eq(artistPages.isPublished, true)),
       )
-      .groupBy(categories.id, categories.slug, categories.name)
+      .groupBy(categories.id)
       .orderBy(asc(categories.sortOrder)),
     db
       .selectDistinct({ region: artistPages.region })
@@ -135,7 +146,7 @@ export const getArtistDirectory = cache(async (): Promise<ArtistDirectoryData> =
       .map((province) => province.region)
       .filter((region): region is string => Boolean(region)),
   });
-});
+}
 
 function escapeLikePattern(value: string) {
   return value.replace(/[\\%_]/g, "\\$&");
@@ -270,102 +281,105 @@ export const getExploreArtists = cache(
   },
 );
 
-export const getArtistProfile = cache(
-  async (slug: string, viewerId: string | null = null): Promise<ArtistProfile | null> => {
-    const [artistRow] = await db
+async function getArtistCatalog(slug: string) {
+  "use cache";
+  cacheLife("catalog");
+  cacheTag(CACHE_TAGS.artists, CACHE_TAGS.services, CACHE_TAGS.reviews);
+
+  const [artistRow] = await db
+    .select({
+      id: artistPages.id,
+      slug: artistPages.slug,
+      displayName: artistPages.displayName,
+      tagline: artistPages.tagline,
+      about: artistPages.about,
+      logoKey: artistPages.logoKey,
+      bannerKey: artistPages.bannerKey,
+      city: artistPages.city,
+      region: artistPages.region,
+      categoryId: categories.id,
+      categoryName: categories.name,
+      categorySlug: categories.slug,
+      userId: artistPages.userId,
+    })
+    .from(artistPages)
+    .leftJoin(categories, eq(categories.id, artistPages.categoryId))
+    .where(and(eq(artistPages.slug, slug), eq(artistPages.isPublished, true)))
+    .limit(1);
+
+  if (!artistRow) {
+    return null;
+  }
+
+  const [serviceRows, serviceImageRows, reviewRows, linkRows] = await Promise.all([
+    db
+      .select()
+      .from(services)
+      .where(
+        and(
+          eq(services.artistPageId, artistRow.id),
+          eq(services.status, "active"),
+          isNull(services.archivedAt),
+        ),
+      )
+      .orderBy(asc(services.sortOrder)),
+    db
       .select({
-        id: artistPages.id,
-        slug: artistPages.slug,
-        displayName: artistPages.displayName,
-        tagline: artistPages.tagline,
-        about: artistPages.about,
-        logoKey: artistPages.logoKey,
-        bannerKey: artistPages.bannerKey,
-        city: artistPages.city,
-        region: artistPages.region,
-        categoryId: categories.id,
-        categoryName: categories.name,
-        categorySlug: categories.slug,
-        userId: artistPages.userId,
+        id: serviceImages.id,
+        serviceId: serviceImages.serviceId,
+        imageKey: serviceImages.imageKey,
+        sortOrder: serviceImages.sortOrder,
       })
-      .from(artistPages)
-      .leftJoin(categories, eq(categories.id, artistPages.categoryId))
-      .where(and(eq(artistPages.slug, slug), eq(artistPages.isPublished, true)))
-      .limit(1);
+      .from(serviceImages)
+      .innerJoin(services, eq(services.id, serviceImages.serviceId))
+      .where(eq(services.artistPageId, artistRow.id))
+      .orderBy(asc(serviceImages.sortOrder)),
+    db
+      .select({
+        id: reviews.id,
+        rating: reviews.rating,
+        comment: reviews.comment,
+        reply: reviews.reply,
+        repliedAt: reviews.repliedAt,
+        createdAt: reviews.createdAt,
+        updatedAt: reviews.updatedAt,
+        reviewerId: reviews.userId,
+        reviewerName: user.name,
+        reviewerRole: user.role,
+      })
+      .from(reviews)
+      .innerJoin(user, eq(user.id, reviews.userId))
+      .where(eq(reviews.artistPageId, artistRow.id))
+      .orderBy(desc(reviews.createdAt)),
+    db
+      .select()
+      .from(artistLinks)
+      .where(eq(artistLinks.artistPageId, artistRow.id))
+      .orderBy(asc(artistLinks.sortOrder)),
+  ]);
 
-    if (!artistRow) {
-      return null;
-    }
+  const ratingTotal = reviewRows.reduce((total, review) => total + review.rating, 0);
+  const imagesByService = new Map<
+    string,
+    Array<{ id: string; imageKey: string; imageUrl: string; sortOrder: number }>
+  >();
 
-    const [serviceRows, serviceImageRows, reviewRows, linkRows] = await Promise.all([
-      db
-        .select()
-        .from(services)
-        .where(
-          and(
-            eq(services.artistPageId, artistRow.id),
-            eq(services.status, "active"),
-            isNull(services.archivedAt),
-          ),
-        )
-        .orderBy(asc(services.sortOrder)),
-      db
-        .select({
-          id: serviceImages.id,
-          serviceId: serviceImages.serviceId,
-          imageKey: serviceImages.imageKey,
-          sortOrder: serviceImages.sortOrder,
-        })
-        .from(serviceImages)
-        .innerJoin(services, eq(services.id, serviceImages.serviceId))
-        .where(eq(services.artistPageId, artistRow.id))
-        .orderBy(asc(serviceImages.sortOrder)),
-      db
-        .select({
-          id: reviews.id,
-          rating: reviews.rating,
-          comment: reviews.comment,
-          reply: reviews.reply,
-          repliedAt: reviews.repliedAt,
-          createdAt: reviews.createdAt,
-          updatedAt: reviews.updatedAt,
-          reviewerId: reviews.userId,
-          reviewerName: user.name,
-          reviewerRole: user.role,
-        })
-        .from(reviews)
-        .innerJoin(user, eq(user.id, reviews.userId))
-        .where(eq(reviews.artistPageId, artistRow.id))
-        .orderBy(desc(reviews.createdAt)),
-      db
-        .select()
-        .from(artistLinks)
-        .where(eq(artistLinks.artistPageId, artistRow.id))
-        .orderBy(asc(artistLinks.sortOrder)),
-    ]);
+  for (const image of serviceImageRows) {
+    const collection = imagesByService.get(image.serviceId) ?? [];
 
-    const ratingTotal = reviewRows.reduce((total, review) => total + review.rating, 0);
-    const viewerIsOwner = viewerId !== null && viewerId === artistRow.userId;
-    const viewerHasReviewed =
-      viewerId !== null && reviewRows.some((review) => review.reviewerId === viewerId);
-    const imagesByService = new Map<
-      string,
-      Array<{ id: string; imageKey: string; imageUrl: string; sortOrder: number }>
-    >();
+    collection.push({
+      id: image.id,
+      imageKey: image.imageKey,
+      imageUrl: buildStoragePublicUrl(image.imageKey),
+      sortOrder: image.sortOrder,
+    });
+    imagesByService.set(image.serviceId, collection);
+  }
 
-    for (const image of serviceImageRows) {
-      const collection = imagesByService.get(image.serviceId) ?? [];
-
-      collection.push({
-        id: image.id,
-        imageKey: image.imageKey,
-        imageUrl: buildStoragePublicUrl(image.imageKey),
-        sortOrder: image.sortOrder,
-      });
-      imagesByService.set(image.serviceId, collection);
-    }
-
-    return artistProfileSchema.parse({
+  return {
+    ownerId: artistRow.userId,
+    reviewerIds: reviewRows.map((review) => review.reviewerId),
+    profile: {
       id: artistRow.id,
       slug: artistRow.slug,
       displayName: artistRow.displayName,
@@ -401,13 +415,27 @@ export const getArtistProfile = cache(
       })),
       links: linkRows,
       averageRating: reviewRows.length > 0 ? ratingTotal / reviewRows.length : null,
+    },
+  };
+}
+
+export const getArtistProfile = cache(
+  async (slug: string, viewerId: string | null = null): Promise<ArtistProfile | null> => {
+    const catalog = await getArtistCatalog(slug);
+
+    if (!catalog) {
+      return null;
+    }
+
+    return artistProfileSchema.parse({
+      ...catalog.profile,
       viewer:
         viewerId === null
           ? null
           : {
               id: viewerId,
-              isOwner: viewerIsOwner,
-              hasReviewed: viewerHasReviewed,
+              isOwner: viewerId === catalog.ownerId,
+              hasReviewed: catalog.reviewerIds.includes(viewerId),
             },
     });
   },
