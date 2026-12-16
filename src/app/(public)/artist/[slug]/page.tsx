@@ -41,7 +41,7 @@ function ArtistProfileSkeleton() {
   return (
     <main className="pb-20" aria-busy="true">
       <div className="container">
-        <div className="h-[220px] animate-pulse rounded-2xl bg-track sm:h-[260px]" />
+        <div className="h-55 animate-pulse rounded-2xl bg-track sm:h-65" />
         <div className="relative -mt-14 grid items-start gap-12 min-[860px]:grid-cols-[minmax(0,1fr)_340px]">
           <div className="sm:px-4">
             <div className="size-28 animate-pulse rounded-[32px] border-[6px] border-canvas bg-track" />
@@ -57,7 +57,7 @@ function ArtistProfileSkeleton() {
               <div className="h-80 animate-pulse rounded-lg bg-track" />
             </div>
           </div>
-          <div className="h-96 animate-pulse rounded-xl bg-track min-[860px]:sticky min-[860px]:top-6 min-[860px]:mt-[72px]" />
+          <div className="h-96 animate-pulse rounded-xl bg-track min-[860px]:sticky min-[860px]:top-6 min-[860px]:mt-18" />
         </div>
       </div>
     </main>
